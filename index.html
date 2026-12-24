@@ -1,0 +1,2109 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>ribbonette shop</title>
+<!--
+  ribbonette shop · v3 (접이식 폴더 아코디언 + 2단 필터 + 2열 표지 그리드) · 2026-12-22
+  v1 백업: index_v1_backup.html
+
+  ▸ 상품 추가: #content 안 해당 .cat-group 의 .grid 에 <article class="card"> 한 개 복사해서 넣기
+      data-lang="KO|EN|JP|ALL"  data-cat="free|recipe|planner|medical|coloring|sticker|wallpaper"
+      data-sub="country dessert …"  data-ch="gumroad postype amazon webudding"  data-search="검색어…"
+      표지 썸네일은 thumbs/<gumroad-slug>.webp (480×270 webp)
+  ▸ 대분류·서브(시리즈)·표시 이름은 아래 <script> 맨 위 CATS / SUBS 배열 한 줄로 추가·변경
+  ▸ 폴더 헤더(.folder-head)를 누르면 접기/펼치기 · 첫 화면엔 '🎁 무료'만 열림 · 칩/검색 시 자동 펼침
+  ▸ 장식 기호는 폰트 미지원(□) 없는 ♡ ✿ ❀ ☆ · 만 사용 — 새 기호는 selftest 토후 검사로 확인
+-->
+<style>
+/* ── 외부(GitHub Pages) 폰트 자체 호스팅: 앱과 동일한 Jua / Galmuri11 / Gaegu / Pretendard ── */
+@font-face{font-family:'Jua';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/Jua-Regular.woff2') format('woff2');}
+@font-face{font-family:'Galmuri11';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/Galmuri11.woff2') format('woff2');}
+@font-face{font-family:'Gaegu';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/Gaegu-Regular.woff2') format('woff2');}
+@font-face{font-family:'Gaegu';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/Gaegu-Bold.woff2') format('woff2');}
+@font-face{font-family:'Pretendard';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/Pretendard-Regular.woff2') format('woff2');}
+@font-face{font-family:'Pretendard';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/Pretendard-SemiBold.woff2') format('woff2');}
+@font-face{font-family:'Pretendard';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/Pretendard-Bold.woff2') format('woff2');}
+</style>
+<style>
+/* ribbonette shop — v2 (2단 필터 + 2열 표지 그리드)
+   브랜드 정체성(v1) 유지: 파스텔 블루/라벤더/밀키 크림, 픽셀 아일렛 레이스, 반짝이, char-daily.gif + 21일 모션 */
+:root{
+  --title:'Jua','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  --pixel:'Galmuri11','Pretendard',sans-serif;
+  --hand:'Gaegu','Pretendard',cursive;
+  --sans:'Jua','Galmuri11','Pretendard',sans-serif;
+
+  --bg:#FAFBFC; --bg-2:#F1F6FC;
+  --card:#FFFFFF; --card-2:#F6FAFE;
+  --ink:#2C3450; --ink-2:#4F5B7A; --ink-3:#687494;
+  --line:#DCE5F1; --line-2:#EAF1F8;
+  --sky:#B8D4EE; --sky-soft:#D7E6F6; --sky-tint:#EEF5FC; --sky-ink:#1D3A5C;
+  --peri:#C7D8F2;
+  --mint:#B9E1D3; --mint-soft:#D8F0E7; --mint-tint:#EDF9F4; --mint-ink:#11453A;
+  --lav:#D5CBEF; --lav-soft:#E8E2F8; --lav-tint:#F3F0FC; --lav-ink:#33265E;
+  --butter:#FBF0B9; --butter-soft:#FDF6D8; --butter-tint:#FEFAE8; --butter-ink:#5F4700;
+  --rose:#F0C0CA; --rose-soft:#F7DCE2; --rose-tint:#FCF0F3; --rose-ink:#63253F;
+
+  --on-accent:#16324F;
+  --accent-orn:#7FA8D6;
+  --lace:#A9C8EA;
+  --hover:rgba(184,212,238,.16);
+  --focus:#3E6BA8;
+  --shadow:0 8px 22px -12px rgba(124,158,208,.42),0 2px 6px rgba(150,160,195,.14);
+  --shadow-sm:0 4px 12px -8px rgba(124,158,208,.36);
+}
+.sec-head.sec-sky{--accent-orn:#7FA8D6;--lace:#A9C8EA;}
+.sec-head.sec-mint{--accent-orn:#6FBBA3;--lace:#A5D8C7;}
+.sec-head.sec-lav{--accent-orn:#A392D8;--lace:#C3B6E8;}
+.sec-head.sec-butter{--accent-orn:#C9A83F;--lace:#EAD58E;}
+.sec-head.sec-rose{--accent-orn:#D98CA0;--lace:#EBBBC7;}
+
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#171C2C; --bg-2:#1E2436;
+    --card:#252B41; --card-2:#2C334B;
+    --ink:#F1F4FF; --ink-2:#C0C9E0; --ink-3:#98A3BF;
+    --line:#3A4460; --line-2:#303850;
+    --sky:#B8D4EE; --sky-soft:#2B3A52; --sky-tint:#243248; --sky-ink:#DCEBFA;
+    --peri:#C7D8F2;
+    --mint:#B9E1D3; --mint-soft:#23453E; --mint-tint:#213B39; --mint-ink:#C9F4E6;
+    --lav:#D5CBEF; --lav-soft:#342C52; --lav-tint:#2C2945; --lav-ink:#E0D6FF;
+    --butter:#FBF0B9; --butter-soft:#473D1E; --butter-tint:#38321E; --butter-ink:#FFEDB0;
+    --rose:#F0C0CA; --rose-soft:#4B2C3F; --rose-tint:#3A2637; --rose-ink:#FFD7E3;
+    --on-accent:#16324F;
+    --accent-orn:#9FC2E6;
+    --lace:#8FB3D9;
+    --hover:rgba(184,212,238,.10);
+    --focus:#A9C8EC;
+    --shadow:0 10px 24px -14px rgba(0,0,0,.7);
+    --shadow-sm:0 4px 12px -8px rgba(0,0,0,.6);
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--sans);
+  font-size:13px;
+  color:var(--ink);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(rgba(139,178,222,.20) 1.3px,transparent 1.5px),
+    radial-gradient(rgba(178,163,222,.16) 1.3px,transparent 1.5px),
+    radial-gradient(64% 34% at 8% 0%,rgba(184,212,238,.30),transparent 72%),
+    radial-gradient(56% 30% at 96% 2%,rgba(213,203,239,.26),transparent 72%),
+    radial-gradient(60% 28% at 84% 96%,rgba(185,225,211,.20),transparent 72%),
+    radial-gradient(50% 24% at 6% 88%,rgba(251,240,185,.20),transparent 72%),
+    linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 40%);
+  background-size:22px 22px,22px 22px,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%;
+  background-position:0 0,11px 11px,0 0,0 0,0 0,0 0,0 0;
+  background-attachment:fixed;
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.45;
+}
+body.sheet-open{overflow:hidden;}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent;}
+a{color:inherit;-webkit-tap-highlight-color:transparent;}
+:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px;border-radius:8px;}
+
+.board{
+  width:100%;
+  max-width:900px;
+  margin:0 auto;
+  padding:calc(12px + env(safe-area-inset-top)) 12px calc(34px + env(safe-area-inset-bottom));
+  min-width:0;
+}
+
+/* ── masthead ── */
+.masthead{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:14px 14px 13px;
+  border-radius:22px;
+  background:linear-gradient(155deg,var(--card) 0%,var(--sky-tint) 58%,var(--lav-tint) 100%);
+  border:1.5px solid var(--line);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  min-width:0;
+}
+.masthead::before{
+  content:"";
+  position:absolute;
+  top:0;left:14px;right:14px;height:5px;
+  background:radial-gradient(circle at 5px 0,var(--sky) 3.2px,transparent 3.7px) 0 0/10px 5px repeat-x;
+  opacity:.72;
+  pointer-events:none;
+}
+.avatar{
+  position:relative;
+  z-index:1;
+  flex:0 0 auto;
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  padding:2px;
+  background:radial-gradient(circle at 50% 35%,#FFFFFF,var(--sky-soft));
+  border:2px solid var(--card);
+  box-shadow:0 0 0 1.5px var(--sky),0 5px 12px -4px rgba(124,158,208,.55);
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+}
+.avatar img{width:100%;height:100%;object-fit:contain;display:block;}
+.masthead-text{flex:1;min-width:0;position:relative;z-index:1;}
+.masthead h1{
+  margin:0;
+  font-family:var(--title);
+  font-weight:400;
+  font-size:clamp(17px,4.8vw,22px);
+  line-height:1.15;
+  color:var(--ink);
+}
+.masthead .sub{
+  margin:3px 0 0;
+  font-family:var(--pixel);
+  font-size:10px;
+  color:var(--ink-2);
+}
+.store-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:8px;
+}
+.store-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  min-height:36px;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:600;
+  text-decoration:none;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.store-chip:active{transform:translateY(1px);}
+
+/* ── search ── */
+.search-wrap{
+  position:relative;
+  margin:11px 0 10px;
+}
+.search-box{
+  width:100%;
+  min-height:44px;
+  padding:10px 14px;
+  border-radius:999px;
+  border:1.5px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:13.5px;
+  box-shadow:var(--shadow-sm);
+  outline:none;
+}
+.search-box:focus{border-color:var(--sky);}
+
+/* ── language tabs ── */
+.tabs{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:4px;
+  margin:0 0 10px;
+  padding:4px;
+  border-radius:999px;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.tab{
+  min-height:44px;
+  padding:0 4px;
+  border-radius:999px;
+  color:var(--ink-2);
+  font-family:var(--title);
+  font-size:11.5px;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .15s ease,color .15s ease;
+}
+.tab[aria-selected="true"]{
+  background:linear-gradient(135deg,var(--sky) 0%,var(--peri) 100%);
+  color:var(--on-accent);
+  box-shadow:0 4px 10px -4px rgba(124,158,208,.6);
+}
+
+/* ── 1단 대분류 chips ── */
+.topic-pills{
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  padding:2px 1px 6px;
+  margin:0 0 4px;
+  scrollbar-width:none;
+  transition:opacity .15s ease;
+}
+.topic-pills::-webkit-scrollbar{display:none;}
+.pill{
+  flex:0 0 auto;
+  min-height:44px;
+  padding:8px 13px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--ink-2);
+  font-size:12px;
+  font-family:var(--title);
+  font-weight:400;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .12s ease,color .12s ease,border-color .12s ease;
+}
+.pill:active{transform:translateY(1px);}
+.pill.active,.pill[aria-pressed="true"]{
+  background:var(--butter);
+  color:var(--butter-ink);
+  border-color:var(--butter-soft);
+}
+@media (prefers-color-scheme:dark){
+  /* 다크에서도 버터색 칩 위 글자가 또렷하게 (밝은 노랑 위 진한 갈색) */
+  .pill.active,.pill[aria-pressed="true"]{color:#5F4700;border-color:#EAD58E;}
+}
+
+/* ── 2단 서브(시리즈) chips ── */
+.sub-row{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  margin:0 0 10px;
+  padding:3px 6px 3px 8px;
+  border-radius:16px;
+  background:var(--sky-tint);
+  border:1px dashed var(--sky-soft);
+  min-width:0;
+}
+.sub-row[hidden]{display:none;}
+.sub-mark{
+  flex:0 0 auto;
+  font-family:var(--pixel);
+  font-size:11px;
+  color:var(--ink-3);
+}
+.sub-pills{
+  display:flex;
+  gap:5px;
+  overflow-x:auto;
+  padding:1px;
+  scrollbar-width:none;
+  min-width:0;
+  flex:1;
+  transition:opacity .15s ease;
+}
+.sub-pills::-webkit-scrollbar{display:none;}
+.subpill{
+  flex:0 0 auto;
+  min-height:44px;
+  padding:7px 12px;
+  border-radius:999px;
+  border:1px solid var(--sky-soft);
+  background:var(--card);
+  color:var(--ink-2);
+  font-family:var(--title);
+  font-size:11.5px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .12s ease,color .12s ease,border-color .12s ease;
+}
+.subpill:active{transform:translateY(1px);}
+.subpill[aria-pressed="true"]{
+  background:linear-gradient(135deg,var(--sky) 0%,var(--peri) 100%);
+  color:var(--on-accent);
+  border-color:var(--sky);
+  box-shadow:0 3px 8px -4px rgba(124,158,208,.55);
+}
+
+.search-note{
+  margin:0 3px 6px;
+  font-family:var(--hand);
+  font-size:13.5px;
+  color:var(--ink-3);
+}
+.search-note[hidden]{display:none;}
+body.is-searching #topics,body.is-searching .sub-pills{opacity:.5;}
+
+/* ── 접이식 폴더(아코디언) 헤더 — 아이콘 + 이름 + N개 배지 + ▶ 화살표(열리면 회전) ── */
+.cat-group{margin:0 0 12px;}
+.sec-head{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.sec-head h2{
+  margin:0;
+  font-family:var(--title);
+  font-weight:400;
+  font-size:14px;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.sec-side{
+  font-family:var(--pixel);
+  font-size:9.5px;
+  color:var(--ink-3);
+  white-space:nowrap;
+}
+.sec-lace{
+  flex:1;
+  min-width:12px;
+  height:5px;
+  background:radial-gradient(circle,var(--lace) 1px,transparent 1.2px) 0 0/6px 6px repeat-x;
+  opacity:.8;
+}
+.folder-head{
+  width:100%;
+  min-height:42px;
+  margin:0;
+  padding:5px 10px 5px 11px;
+  gap:6px;
+  border-radius:13px;
+  border:1.5px solid var(--line);
+  background:linear-gradient(135deg,var(--card) 0%,var(--sky-tint) 100%);
+  box-shadow:var(--shadow-sm);
+  text-align:left;
+  cursor:pointer;
+  transition:border-color .15s ease,box-shadow .15s ease,transform .12s ease;
+}
+.folder-head:active{transform:translateY(1px);}
+.folder-head .folder-ico{flex:0 0 auto;font-size:15px;line-height:1;}
+.folder-head .folder-name{
+  min-width:0;
+  font-family:var(--title);
+  font-weight:400;
+  font-size:13.5px;
+  line-height:1.2;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.folder-head .sec-lace{flex:1;min-width:8px;margin:0 2px;}
+.folder-count{
+  flex:0 0 auto;
+  font-family:var(--pixel);
+  font-size:9px;
+  line-height:1;
+  padding:3px 7px;
+  border-radius:999px;
+  background:var(--card);
+  color:var(--ink-2);
+  border:1px solid var(--line);
+  white-space:nowrap;
+}
+.folder-arrow{
+  flex:0 0 auto;
+  width:16px;
+  font-family:var(--pixel);
+  font-size:9px;
+  line-height:1;
+  text-align:center;
+  color:var(--ink-3);
+  transition:transform .2s ease;
+}
+.cat-group:not(.collapsed) .folder-arrow{transform:rotate(90deg);}
+.cat-group[data-cat="free"] .folder-head{background:linear-gradient(135deg,var(--card) 0%,var(--mint-tint) 100%);}
+.cat-group[data-cat="recipe"] .folder-head{background:linear-gradient(135deg,var(--card) 0%,var(--rose-tint) 100%);}
+.cat-group[data-cat="planner"] .folder-head{background:linear-gradient(135deg,var(--card) 0%,var(--sky-tint) 100%);}
+.cat-group[data-cat="medical"] .folder-head{background:linear-gradient(135deg,var(--card) 0%,var(--lav-tint) 100%);}
+.cat-group[data-cat="coloring"] .folder-head{background:linear-gradient(135deg,var(--card) 0%,var(--butter-tint) 100%);}
+.cat-group[data-cat="sticker"] .folder-head{background:linear-gradient(135deg,var(--card) 0%,var(--rose-tint) 100%);}
+.cat-group[data-cat="wallpaper"] .folder-head{background:linear-gradient(135deg,var(--card) 0%,var(--lav-tint) 100%);}
+.cat-group.collapsed .panel{display:none;}
+.cat-group .panel{margin-bottom:2px;}
+.cat-group:not(.collapsed) .panel{animation:folderIn .24s ease-out;}
+@keyframes folderIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion:reduce){.cat-group:not(.collapsed) .panel{animation:none;}}
+
+/* ── 모두 펼치기 / 모두 접기 (은은한 작은 토글) ── */
+.fold-bar{display:flex;justify-content:flex-end;margin:-6px 2px 2px;}
+.fold-all{
+  min-height:44px;
+  padding:0 10px;
+  font-family:var(--title);
+  font-size:11.5px;
+  color:var(--ink-3);
+  background:transparent;
+  border:0;
+  border-radius:999px;
+  cursor:pointer;
+}
+.fold-all:active{background:var(--hover);}
+
+/* ── panel: v1 .list 의 픽셀 아일렛 레이스 테두리 그대로 ── */
+.panel{
+  position:relative;
+  background:var(--card);
+  border:1.5px solid #D6E4F3;
+  outline:1px dashed #DCEAF8;
+  outline-offset:-5px;
+  border-radius:18px;
+  box-shadow:var(--shadow-sm);
+  margin-bottom:17px;
+}
+.panel::after{
+  content:"";
+  position:absolute;
+  left:8px; right:8px; bottom:-11px; height:12px;
+  pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2012%22%20shape-rendering%3D%22crispEdges%22%3E%0A%3Cpath%20d%3D%22M0%200h24v4h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2v2h-2v2h-4v-2h-2v-2h-2z%22%20fill%3D%22%238FB5DC%22/%3E%0A%3Cpath%20d%3D%22M0%200h24v3h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2v2h-2v2h-4v-2h-2v-2h-2z%22%20fill%3D%22%23FFFFFF%22/%3E%0A%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23DDF0FF%22/%3E%0A%3Crect%20x%3D%2216%22%20y%3D%223%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23DDF0FF%22/%3E%0A%3C/svg%3E") 0 0/24px 12px repeat-x;
+}
+
+/* ── 2열 표지 그리드 ── */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  padding:8px;
+}
+@media (min-width:600px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media (min-width:820px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+
+.card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  border-radius:14px;
+  background:var(--card-2);
+  border:1px solid var(--line);
+  box-shadow:0 2px 6px -4px rgba(124,158,208,.35);
+  transition:border-color .12s ease,box-shadow .12s ease;
+}
+.card.hide{display:none;}
+.card-btn{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  min-height:44px;
+  text-align:left;
+  cursor:pointer;
+  border-radius:14px;
+  padding:0;
+  transition:background .12s ease;
+}
+.card-btn:active{background:var(--hover);}
+.card-btn[aria-expanded="true"]{background:var(--hover);}
+
+.card-thumb{
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  border-radius:13px 13px 0 0;
+  overflow:hidden;
+  background:linear-gradient(160deg,var(--sky-tint),var(--lav-tint));
+}
+.card-thumb img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.card-thumb.noimg img{display:none;}
+.card-flag{
+  position:absolute;
+  right:5px;
+  bottom:5px;
+  font-family:var(--pixel);
+  font-size:8px;
+  line-height:1;
+  padding:3px 6px;
+  border-radius:999px;
+  background:rgba(255,255,255,.92);
+  color:var(--ink-2);
+  border:1px solid rgba(210,225,242,.9);
+  box-shadow:0 1px 3px rgba(90,110,150,.18);
+  white-space:nowrap;
+}
+@media (prefers-color-scheme:dark){
+  .card-flag{background:rgba(37,43,65,.88);border-color:var(--line);}
+}
+
+.card-info{
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  gap:4px;
+  padding:7px 8px 8px;
+  min-width:0;
+}
+.card-title{
+  font-family:var(--title);
+  font-size:12.5px;
+  line-height:1.28;
+  color:var(--ink);
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  min-height:2.56em;
+  word-break:keep-all;
+}
+.card-row{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:3px;
+  margin-top:auto;
+}
+.price-tag{
+  font-family:var(--pixel);
+  font-size:9.5px;
+  line-height:1.25;
+  padding:3px 6px;
+  border-radius:999px;
+  background:var(--bg-2);
+  color:var(--ink-2);
+  border:1px solid var(--line);
+  white-space:nowrap;
+}
+.is-free .price-tag{
+  background:var(--mint-tint);
+  color:var(--mint-ink);
+  border-color:var(--mint-soft);
+}
+.ch{
+  font-family:var(--pixel);
+  font-size:8.5px;
+  line-height:1.3;
+  padding:2px 4px;
+  border-radius:6px;
+  border:1px solid transparent;
+  white-space:nowrap;
+}
+.ch-gumroad{background:var(--rose-tint);color:var(--rose-ink);border-color:var(--rose-soft);}
+.ch-postype{background:var(--sky-tint);color:var(--sky-ink);border-color:var(--sky-soft);}
+.ch-amazon{background:var(--butter-tint);color:var(--butter-ink);border-color:var(--butter-soft);}
+.ch-webudding{background:var(--mint-tint);color:var(--mint-ink);border-color:var(--mint-soft);}
+
+/* ── 상세 바텀시트 (카드 안 정적 DOM · 링크는 정적 <a href>) ── */
+.sheet-backdrop{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:55;
+  background:rgba(37,46,74,.42);
+  -webkit-backdrop-filter:blur(2px);
+  backdrop-filter:blur(2px);
+}
+body.sheet-open .sheet-backdrop{display:block;}
+
+.card-detail{
+  display:none;
+  position:fixed;
+  left:10px;
+  right:10px;
+  bottom:calc(10px + env(safe-area-inset-bottom));
+  z-index:60;
+  max-width:640px;
+  margin:0 auto;
+  max-height:min(82dvh,700px);
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  background:var(--card);
+  border:2px solid #D1E2F4;
+  outline:1.5px dashed #B9D3EE;
+  outline-offset:-6px;
+  border-radius:22px;
+  box-shadow:0 -10px 34px -10px rgba(60,80,140,.4),0 18px 44px -14px rgba(60,80,140,.45);
+  padding:14px 14px 16px;
+  text-align:left;
+  animation:sheetUp .18s ease-out;
+}
+.card.open .card-detail{display:block;}
+@keyframes sheetUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+.sheet-close{
+  position:absolute;
+  top:6px;
+  right:6px;
+  z-index:1;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-family:var(--title);
+  font-size:24px;
+  line-height:1;
+  color:var(--ink-2);
+  background:var(--card-2);
+  border:1px solid var(--line);
+  cursor:pointer;
+}
+.sheet-close:active{transform:translateY(1px);}
+.sheet-thumb{
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:var(--bg-2);
+  aspect-ratio:16/9;
+}
+.sheet-thumb img{display:block;width:100%;height:100%;object-fit:cover;}
+.sheet-tags{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:5px;
+  margin:10px 0 4px;
+}
+.stag{
+  font-family:var(--pixel);
+  font-size:9.5px;
+  line-height:1.3;
+  padding:3px 8px;
+  border-radius:999px;
+  background:var(--bg-2);
+  color:var(--ink-2);
+  border:1px solid var(--line);
+  white-space:nowrap;
+}
+.sheet-title{
+  margin:4px 46px 0 0;
+  font-family:var(--title);
+  font-weight:400;
+  font-size:18px;
+  line-height:1.25;
+  color:var(--ink);
+  word-break:keep-all;
+}
+.sheet-sub{
+  margin:6px 0 0;
+  font-size:12.5px;
+  line-height:1.5;
+  color:var(--ink-2);
+}
+.sheet-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:12px;
+}
+.sheet-links .link-btn{
+  flex:1 1 auto;
+  justify-content:center;
+  min-height:46px;
+  padding:8px 12px;
+  font-size:13px;
+}
+
+.link-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  min-height:44px;
+  padding:6px 12px;
+  border-radius:11px;
+  font-family:var(--title);
+  font-size:12.5px;
+  font-weight:400;
+  text-decoration:none;
+  border:1px solid var(--line);
+  background:var(--card-2);
+  color:var(--ink);
+}
+.link-btn.gumroad{background:var(--rose-tint);color:var(--rose-ink);border-color:var(--rose-soft);}
+.link-btn.postype{background:var(--sky-tint);color:var(--sky-ink);border-color:var(--sky-soft);}
+.link-btn.amazon{background:var(--butter-tint);color:var(--butter-ink);border-color:var(--butter-soft);}
+.link-btn.webudding{background:var(--mint-tint);color:var(--mint-ink);border-color:var(--mint-soft);}
+.link-btn:active{transform:translateY(1px);}
+
+.empty{
+  text-align:center;
+  padding:32px 16px;
+  color:var(--ink-3);
+  background:var(--card);
+  border:1.5px dashed var(--line);
+  border-radius:18px;
+  font-size:13px;
+}
+.foot-note{
+  margin:14px 4px 0;
+  text-align:center;
+  font-family:var(--hand);
+  font-size:13.5px;
+  color:var(--ink-3);
+}
+
+/* ── 반짝이 스파클 (v1 마지막 정의 그대로) ── */
+.sparkle-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2;}
+.sp{position:absolute;opacity:.55;animation:twinkle 2.4s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{transform:scale(.75) rotate(-6deg);opacity:.25;}50%{transform:scale(1.18) rotate(10deg);opacity:.88;}}
+.sp.x1{top:10%;left:20%;color:#9BC4EC;font-size:14px;animation-delay:0.0s;}
+.sp.x2{top:14%;left:55%;color:#C3B2EA;font-size:12px;animation-delay:0.5s;}
+.sp.x3{top:19%;left:81%;color:#F0A8BE;font-size:14px;animation-delay:1.1s;}
+.sp.x4{top:28%;left:36%;color:#8FD0BE;font-size:14px;animation-delay:0.3s;}
+.sp.x5{top:33%;left:69%;color:#9BC4EC;font-size:13px;animation-delay:1.6s;}
+.sp.x6{top:42%;left:23%;color:#F0A8BE;font-size:14px;animation-delay:0.9s;}
+.sp.x7{top:47%;left:51%;color:#C3B2EA;font-size:14px;animation-delay:1.4s;}
+.sp.x8{top:56%;left:76%;color:#9BC4EC;font-size:12px;animation-delay:0.2s;}
+.sp.x9{top:63%;left:39%;color:#F0A8BE;font-size:14px;animation-delay:1.9s;}
+.sp.x10{top:70%;left:65%;color:#8FD0BE;font-size:14px;animation-delay:0.7s;}
+.sp.x11{top:76%;left:26%;color:#C3B2EA;font-size:13px;animation-delay:1.2s;}
+.sp.x12{top:82%;left:57%;color:#F0A8BE;font-size:13px;animation-delay:0.4s;}
+.sp.x13{top:88%;left:78%;color:#9BC4EC;font-size:14px;animation-delay:1.7s;}
+.sp.x14{top:91%;left:32%;color:#C3B2EA;font-size:12px;animation-delay:0.8s;}
+
+/* ── v1 픽셀 아일렛 레이스 마감 (masthead) ── */
+.masthead{
+  border:2px solid #D1E2F4 !important;
+  outline:1.5px dashed #B9D3EE; outline-offset:-6px;
+  box-shadow:0 6px 18px -10px rgba(124,158,208,.36) !important;
+  position:relative !important;
+  overflow:visible !important;
+  margin-bottom:16px !important;
+}
+.masthead::after{
+  content:""; position:absolute; left:8px; right:8px; bottom:-11px; height:12px; pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2012%22%20shape-rendering%3D%22crispEdges%22%3E%0A%3Cpath%20d%3D%22M0%200h24v4h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2v2h-2v2h-4v-2h-2v-2h-2z%22%20fill%3D%22%238FB5DC%22/%3E%0A%3Cpath%20d%3D%22M0%200h24v3h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2v2h-2v2h-4v-2h-2v-2h-2z%22%20fill%3D%22%23FFFFFF%22/%3E%0A%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23DDF0FF%22/%3E%0A%3Crect%20x%3D%2216%22%20y%3D%223%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23DDF0FF%22/%3E%0A%3C/svg%3E") 0 0/24px 12px repeat-x;
+}
+
+/* ── 21-day rotating character motions (v1 그대로) ── */
+.avatar, .avatar img, .todo-sticker { display: inline-block; transform-origin: center bottom; will-change: transform; }
+.avatar { overflow: hidden !important; border-radius: 50% !important; }
+@keyframes m0{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes m1{0%,100%{transform:translateY(0) scale(1)}25%{transform:translateY(-7px) scale(1.06,.94)}50%{transform:translateY(0) scale(.95,1.06)}75%{transform:translateY(-4px) scale(1.03)}}
+@keyframes m2{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-10deg) translateY(-3px)}75%{transform:rotate(10deg) translateY(-3px)}}
+@keyframes m3{0%,100%{transform:scale(1,1)}30%{transform:scale(1.12,.88)}60%{transform:scale(.9,1.12) translateY(-5px)}}
+@keyframes m4{0%,100%{transform:translateX(-4px) rotate(-6deg)}50%{transform:translateX(4px) rotate(6deg)}}
+@keyframes m5{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-8px) rotate(-7deg) scale(1.06)}65%{transform:translateY(-3px) rotate(7deg)}}
+@keyframes m6{0%,100%{transform:scale(.96);filter:drop-shadow(0 0 0 rgba(255,182,213,0))}50%{transform:scale(1.09) translateY(-4px);filter:drop-shadow(0 0 8px rgba(255,150,200,.75))}}
+@keyframes m7{0%{transform:rotate(0) scale(1)}45%{transform:rotate(360deg) scale(1.08)}75%,100%{transform:rotate(360deg) scale(1)}}
+@keyframes m8{0%,100%{transform:translate(0,0)}25%{transform:translate(-4px,-6px) rotate(-6deg)}50%{transform:translate(0,0)}75%{transform:translate(4px,-6px) rotate(6deg)}}
+@keyframes m9{0%,55%,100%{transform:scale(1) translateY(0)}68%{transform:scale(1.12) translateY(-7px)}80%{transform:scale(.94) translateY(0)}90%{transform:scale(1.07) translateY(-4px)}}
+@keyframes m10{0%,100%{transform:skewX(0deg)}25%{transform:skewX(8deg) translateY(-3px)}75%{transform:skewX(-8deg) translateY(-3px)}}
+@keyframes m11{0%,100%{transform:translateY(0) scaleY(1)}15%{transform:translateY(2px) scaleY(.88)}38%{transform:translateY(-8px) scaleY(1.1)}58%{transform:translateY(0) scaleY(.94)}78%{transform:translateY(-4px) scaleY(1.05)}}
+@keyframes m12{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-8deg) translateY(-5px)}50%{transform:rotate(0) translateY(0)}75%{transform:rotate(8deg) translateY(-5px)}}
+@keyframes m13{0%,100%{transform:translateY(0) rotate(0)}20%{transform:rotate(-12deg) scale(1.05)}40%{transform:rotate(12deg) scale(1.05)}60%{transform:rotate(-8deg)}80%{transform:rotate(0)}}
+@keyframes m14{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.09) translateY(-5px) rotate(4deg)}}
+@keyframes m15{0%,100%{transform:translate(0,0) rotate(0)}33%{transform:translate(4px,-5px) rotate(6deg)}66%{transform:translate(-4px,-5px) rotate(-6deg)}}
+@keyframes m16{0%,65%,100%{transform:translateY(0)}78%{transform:translateY(-9px) scale(1.08)}90%{transform:translateY(0) scale(.94)}}
+@keyframes m17{0%,100%{transform:rotate(-5deg) scale(.97)}50%{transform:rotate(5deg) scale(1.08) translateY(-3px)}}
+@keyframes m18{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-9deg)}50%{transform:translateY(-2px) rotate(0)}75%{transform:translateY(-6px) rotate(9deg)}}
+@keyframes m19{0%,100%{transform:scale(1,1) rotate(0) translateY(0)}25%{transform:scale(1.08,.93) rotate(-4deg)}50%{transform:scale(.93,1.08) rotate(4deg) translateY(-6px)}75%{transform:scale(1.05,.96) rotate(-2deg)}}
+@keyframes m20{0%,100%{transform:translateY(-3px) rotate(-3deg)}50%{transform:translateY(3px) scale(.96) rotate(3deg)}}
+@keyframes gifBreath{
+  0%,100%{transform:translateY(0) rotate(0deg) scale(1);}
+  50%{transform:translateY(var(--gif-rise,-1px)) rotate(var(--gif-tilt,1deg)) scale(var(--gif-scale,1.01));}
+}
+.avatar.anim-0, .todo-sticker.anim-0 { --gif-rise:-1.0px; --gif-tilt:1.0deg; --gif-dur:3.6s; --gif-scale:1.010; }
+.avatar.anim-1, .todo-sticker.anim-1 { --gif-rise:-1.5px; --gif-tilt:-0.8deg; --gif-dur:3.2s; --gif-scale:1.012; }
+.avatar.anim-2, .todo-sticker.anim-2 { --gif-rise:-0.8px; --gif-tilt:1.2deg; --gif-dur:4.0s; --gif-scale:1.008; }
+.avatar.anim-3, .todo-sticker.anim-3 { --gif-rise:-1.2px; --gif-tilt:-1.0deg; --gif-dur:3.8s; --gif-scale:1.015; }
+.avatar.anim-4, .todo-sticker.anim-4 { --gif-rise:-0.6px; --gif-tilt:0.8deg; --gif-dur:4.2s; --gif-scale:1.006; }
+.avatar.anim-5, .todo-sticker.anim-5 { --gif-rise:-1.8px; --gif-tilt:-0.6deg; --gif-dur:3.4s; --gif-scale:1.012; }
+.avatar.anim-6, .todo-sticker.anim-6 { --gif-rise:-1.0px; --gif-tilt:1.4deg; --gif-dur:3.0s; --gif-scale:1.010; }
+.avatar.anim-7, .todo-sticker.anim-7 { --gif-rise:-0.8px; --gif-tilt:-1.2deg; --gif-dur:4.4s; --gif-scale:1.008; }
+.avatar.anim-8, .todo-sticker.anim-8 { --gif-rise:-1.2px; --gif-tilt:1.0deg; --gif-dur:3.6s; --gif-scale:1.012; }
+.avatar.anim-9, .todo-sticker.anim-9 { --gif-rise:-1.5px; --gif-tilt:-0.9deg; --gif-dur:4.0s; --gif-scale:1.010; }
+.avatar.anim-10, .todo-sticker.anim-10 { --gif-rise:-0.7px; --gif-tilt:0.7deg; --gif-dur:3.3s; --gif-scale:1.006; }
+.avatar.anim-11, .todo-sticker.anim-11 { --gif-rise:-1.2px; --gif-tilt:-1.3deg; --gif-dur:4.2s; --gif-scale:1.014; }
+.avatar.anim-12, .todo-sticker.anim-12 { --gif-rise:-1.6px; --gif-tilt:1.1deg; --gif-dur:3.5s; --gif-scale:1.010; }
+.avatar.anim-13, .todo-sticker.anim-13 { --gif-rise:-0.8px; --gif-tilt:-0.8deg; --gif-dur:4.4s; --gif-scale:1.006; }
+.avatar.anim-14, .todo-sticker.anim-14 { --gif-rise:-1.4px; --gif-tilt:0.9deg; --gif-dur:3.8s; --gif-scale:1.012; }
+.avatar.anim-15, .todo-sticker.anim-15 { --gif-rise:-1.0px; --gif-tilt:-1.4deg; --gif-dur:3.1s; --gif-scale:1.010; }
+.avatar.anim-16, .todo-sticker.anim-16 { --gif-rise:-1.8px; --gif-tilt:0.6deg; --gif-dur:4.0s; --gif-scale:1.012; }
+.avatar.anim-17, .todo-sticker.anim-17 { --gif-rise:-0.7px; --gif-tilt:-1.0deg; --gif-dur:3.6s; --gif-scale:1.008; }
+.avatar.anim-18, .todo-sticker.anim-18 { --gif-rise:-1.2px; --gif-tilt:1.2deg; --gif-dur:4.3s; --gif-scale:1.015; }
+.avatar.anim-19, .todo-sticker.anim-19 { --gif-rise:-1.5px; --gif-tilt:-0.7deg; --gif-dur:3.4s; --gif-scale:1.010; }
+.avatar.anim-20, .todo-sticker.anim-20 { --gif-rise:-0.9px; --gif-tilt:1.3deg; --gif-dur:3.9s; --gif-scale:1.008; }
+.avatar[class*="anim-"], .todo-sticker[class*="anim-"] { animation: gifBreath var(--gif-dur,3.6s) ease-in-out infinite !important; }
+
+
+</style>
+</head>
+<body>
+<div class="sparkle-layer" aria-hidden="true"><span class="sp x1">❄</span><span class="sp x2">◆</span><span class="sp x3">♡</span><span class="sp x4">❄</span><span class="sp x5">◇</span><span class="sp x6">♡</span><span class="sp x7">❄</span><span class="sp x8">◆</span><span class="sp x9">♡</span><span class="sp x10">❄</span><span class="sp x11">◇</span><span class="sp x12">♡</span><span class="sp x13">❄</span><span class="sp x14">◆</span></div>
+<div class="board">
+  <header class="masthead">
+    <div class="avatar"><img src="char-daily.gif" alt="ribbonette"></div>
+    <div class="masthead-text">
+      <h1>ribbonette shop</h1>
+      <p class="sub">♡ 언어·주제별 디지털 문구 · 레시피북 · 색칠공부 ✿</p>
+      <div class="store-row">
+        <a class="store-chip" href="https://kindaless.gumroad.com">🛍️ Gumroad</a>
+        <a class="store-chip" href="https://webudding.com/store/brand/2545379/">🎀 Webudding</a>
+        <a class="store-chip" href="https://marpple.shop/kr/ribbonette">🧵 마플샵</a>
+        <a class="store-chip" href="https://contributor.stock.adobe.com/">🖼️ 어도비 스톡</a>
+        <a class="store-chip" href="https://designhub.miricanvas.com/">🎨 미리캔버스</a>
+        <a class="store-chip" href="https://www.postype.com/@ribbonette">📮 Postype</a>
+        <a class="store-chip" href="https://www.amazon.com/author/ribbonette">📚 Amazon</a>
+        <a class="store-chip" href="https://search.kyobobook.co.kr/search?keyword=ribbonette">📖 교보 POD · 곧 오픈</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="search-wrap">
+    <input id="q" class="search-box" type="search" placeholder="🔍 상품명 검색 (예: 한식, 플래너, 의학용어, 무료)">
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-lang="KO" aria-selected="true">🇰🇷 한국어</button>
+    <button class="tab" role="tab" data-lang="EN" aria-selected="false">🇺🇸 English</button>
+    <button class="tab" role="tab" data-lang="JP" aria-selected="false">🇯🇵 日本語</button>
+    <button class="tab" role="tab" data-lang="ALL" aria-selected="false">🎨 언어무관</button>
+  </div>
+
+  <div id="topics" class="topic-pills" role="group" aria-label="대분류"></div>
+  <div id="subrow" class="sub-row" hidden>
+    <span class="sub-mark" aria-hidden="true">↳</span>
+    <div id="subchips" class="sub-pills" role="group" aria-label="시리즈"></div>
+  </div>
+  <div class="fold-bar"><button id="foldAll" class="fold-all" type="button" data-mode="open">모두 펼치기</button></div>
+  <div id="searchNote" class="search-note" hidden>🔎 모든 언어 · 카테고리에서 찾고 있어요</div>
+
+  <div id="content">
+    <section class="cat-group" data-cat="free">
+      <button class="sec-head folder-head sec-mint" type="button" aria-expanded="true" aria-controls="panel-free">
+        <span class="folder-ico" aria-hidden="true">🎁</span><span class="folder-name">무료 나눔 ♡</span><span class="sec-lace" aria-hidden="true"></span><span class="folder-count">5개</span><span class="folder-arrow" aria-hidden="true">▶</span>
+      </button>
+      <div class="panel" id="panel-free"><div class="grid">
+<article class="card is-free" data-lang="KO" data-cat="free" data-sub="" data-ch="gumroad postype" data-search="2027 soft lace 위클리 플래너 연간·월간·주간 풀세트 pdf (무료 배포) 2027 soft lace 위클리 플래너 연간·월간·주간 풀세트 pdf (무료 배포) 🎁 무료 한국어 무료 free">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/2027-soft-lace-zero-energy.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">2027 Soft Lace 위클리 플래너</span><span class="card-row"><span class="price-tag">무료</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-postype">Postype</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="2027 Soft Lace 위클리 플래너 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/2027-soft-lace-zero-energy.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">무료</span><span class="stag">🇰🇷 한국어</span><span class="stag">🎁 무료</span></div>
+    <h3 class="sheet-title">2027 Soft Lace 위클리 플래너</h3>
+    <p class="sheet-sub">연간·월간·주간 풀세트 PDF (무료 배포)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/2027-soft-lace-zero-energy">Gumroad 무료받기 ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/23919308">Postype 무료 ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36237/">Webudding 무료 ↗</a></div>
+  </div>
+</article>
+<article class="card is-free" data-lang="EN" data-cat="free" data-sub="" data-ch="gumroad" data-search="2027 soft lace weekly planner full 2027 printable &amp; digital planner pdf 2027 soft lace weekly planner full 2027 printable &amp; digital planner pdf 🎁 무료 english 무료 free">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/2027-soft-lace-zero-energy.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">2027 Soft Lace Weekly Planner</span><span class="card-row"><span class="price-tag">Free</span><span class="ch ch-gumroad">Gumroad</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="2027 Soft Lace Weekly Planner 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/2027-soft-lace-zero-energy.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">Free</span><span class="stag">🇺🇸 English</span><span class="stag">🎁 무료</span></div>
+    <h3 class="sheet-title">2027 Soft Lace Weekly Planner</h3>
+    <p class="sheet-sub">Full 2027 printable &amp; digital planner PDF</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/2027-soft-lace-zero-energy">Gumroad Free ↗</a></div>
+  </div>
+</article>
+<article class="card is-free" data-lang="ALL" data-cat="free" data-sub="" data-ch="gumroad postype webudding" data-search="free cozy sampler — 색칠공부 맛보기 인쇄·아이패드 색칠공부 3권 무료 체험팩 free cozy sampler 인쇄·아이패드 색칠공부 3권 무료 체험팩 🎁 무료 언어무관 무료 free">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/free-cozy-sampler.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Free Cozy Sampler</span><span class="card-row"><span class="price-tag">무료</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-postype">Postype</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Free Cozy Sampler 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/free-cozy-sampler.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">무료</span><span class="stag">🎨 언어무관</span><span class="stag">🎁 무료</span></div>
+    <h3 class="sheet-title">Free Cozy Sampler</h3>
+    <p class="sheet-sub">인쇄·아이패드 색칠공부 3권 무료 체험팩</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/free-cozy-sampler">Gumroad 무료받기 ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/23946277">Postype 무료 ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36183/">Webudding 무료 ↗</a></div>
+  </div>
+</article>
+<article class="card is-free" data-lang="ALL" data-cat="free" data-sub="" data-ch="gumroad postype webudding" data-search="free procreate starter 진주 10색 팔레트 · 스탬프 2종 · 코튼 종이 free procreate starter 진주 10색 팔레트 · 스탬프 2종 · 코튼 종이 🎁 무료 언어무관 무료 free">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/free-procreate-starter.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Free Procreate Starter</span><span class="card-row"><span class="price-tag">무료</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-postype">Postype</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Free Procreate Starter 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/free-procreate-starter.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">무료</span><span class="stag">🎨 언어무관</span><span class="stag">🎁 무료</span></div>
+    <h3 class="sheet-title">Free Procreate Starter</h3>
+    <p class="sheet-sub">진주 10색 팔레트 · 스탬프 2종 · 코튼 종이</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/free-procreate-starter">Gumroad 무료받기 ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/23947308">Postype 무료 ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36235/">Webudding 무료 ↗</a></div>
+  </div>
+</article>
+<article class="card is-free" data-lang="ALL" data-cat="free" data-sub="frame" data-ch="gumroad webudding" data-search="rose lace photoframe (26 png) 사진·다꾸용 투명 png 26종 풀팩 무료 배포 프레임 아우라 오버레이 rose lace 포토프레임 투명 png 26종 · 프레임 12 · 아우라 8 · 오버레이 6 (무료 배포) 🎁 무료 언어무관 26 png 무료 free">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/rose-lace-photoframe.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">26 PNG</span></span>
+    <span class="card-info"><span class="card-title">Rose Lace 포토프레임</span><span class="card-row"><span class="price-tag">무료</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Rose Lace 포토프레임 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/rose-lace-photoframe.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">무료</span><span class="stag">🎨 언어무관</span><span class="stag">🎁 무료</span><span class="stag">26 PNG</span></div>
+    <h3 class="sheet-title">Rose Lace 포토프레임</h3>
+    <p class="sheet-sub">투명 PNG 26종 · 프레임 12 · 아우라 8 · 오버레이 6 (무료 배포)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/rose-lace-photoframe">Gumroad 무료받기 ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36431/">Webudding 무료 ↗</a></div>
+  </div>
+</article>
+<article class="card is-free" data-lang="KO" data-cat="free" data-sub="study" data-ch="gumroad" data-search="daydream study — 올인원 스터디 노트 129개 하이퍼링크 시험·공부 플래너 (한국어판) 기간한정 무료 free ~2027-03-31 daydream study 스터디 노트 129개 하이퍼링크 시험·공부 플래너 (한국어판) 🎁 무료 한국어 무료 free">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/daydream-study-ko.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">~2027-03-31</span></span>
+    <span class="card-info"><span class="card-title">Daydream Study 스터디 노트</span><span class="card-row"><span class="price-tag">$0+</span><span class="ch ch-gumroad">Gumroad</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Daydream Study 스터디 노트 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/daydream-study-ko.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$0+</span><span class="stag">🇰🇷 한국어</span><span class="stag">🎁 기간한정 무료</span><span class="stag">~2027-03-31</span></div>
+    <h3 class="sheet-title">Daydream Study 스터디 노트</h3>
+    <p class="sheet-sub">129개 하이퍼링크 시험·공부 플래너 (한국어판) · 2027-03-31까지 기간한정 무료 ($0+, 이후 $2.49)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/daydream-study-ko">Gumroad 무료받기 ↗</a></div>
+  </div>
+</article>
+<article class="card is-free" data-lang="EN" data-cat="free" data-sub="study" data-ch="gumroad" data-search="daydream study — study kit (en) hyperlinked study &amp; exam planner pdf free through 2027-03-31 daydream study study kit hyperlinked study &amp; exam planner pdf 🎁 무료 english free">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/daydream-study-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">~2027-03-31</span></span>
+    <span class="card-info"><span class="card-title">Daydream Study Study Kit</span><span class="card-row"><span class="price-tag">$0+</span><span class="ch ch-gumroad">Gumroad</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Daydream Study Study Kit 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/daydream-study-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$0+</span><span class="stag">🇺🇸 English</span><span class="stag">🎁 기간한정 무료</span><span class="stag">~2027-03-31</span></div>
+    <h3 class="sheet-title">Daydream Study Study Kit</h3>
+    <p class="sheet-sub">Hyperlinked study &amp; exam planner PDF · Free through 2027-03-31 ($0+, then $2.49)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/daydream-study-en">Gumroad Free ↗</a></div>
+  </div>
+</article>
+<article class="card is-free" data-lang="JP" data-cat="free" data-sub="study" data-ch="gumroad" data-search="daydream study — スタディノート ハイパーリンク付き試験・勉強プランナー 2027年3月31日まで期間限定無料 daydream study スタディノート ハイパーリンク付き試験・勉強プランナー 🎁 무료 日本語 free">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/daydream-study-jp.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">~2027-03-31</span></span>
+    <span class="card-info"><span class="card-title">Daydream Study スタディノート</span><span class="card-row"><span class="price-tag">$0+</span><span class="ch ch-gumroad">Gumroad</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Daydream Study スタディノート 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/daydream-study-jp.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$0+</span><span class="stag">🇯🇵 日本語</span><span class="stag">🎁 기간한정 무료</span><span class="stag">~2027-03-31</span></div>
+    <h3 class="sheet-title">Daydream Study スタディノート</h3>
+    <p class="sheet-sub">ハイパーリンク付き試験・勉強プランナー · 2027年3月31日まで期間限定無料 ($0+、以降 $2.49)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/daydream-study-jp">Gumroad 無料で入手 ↗</a></div>
+  </div>
+</article>
+      </div></div>
+    </section>
+    <section class="cat-group collapsed" data-cat="recipe">
+      <button class="sec-head folder-head sec-rose" type="button" aria-expanded="false" aria-controls="panel-recipe">
+        <span class="folder-ico" aria-hidden="true">🍳</span><span class="folder-name">레시피북 ✿</span><span class="sec-lace" aria-hidden="true"></span><span class="folder-count">5개</span><span class="folder-arrow" aria-hidden="true">▶</span>
+      </button>
+      <div class="panel" id="panel-recipe"><div class="grid">
+<article class="card" data-lang="KO" data-cat="recipe" data-sub="country" data-ch="gumroad postype webudding" data-search="한식 99 레시피북 99가지 집밥 레시피 &amp; 종이컵·큰술 계량 (한국어판) 한식 99 레시피북 99가지 집밥 레시피 &amp; 종이컵·큰술 계량 (한국어판) 🍳 레시피북 한국어">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/hansik99.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">한식 99 레시피북</span><span class="card-row"><span class="price-tag">$5.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-postype">Postype</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="한식 99 레시피북 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/hansik99.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇰🇷 한국어</span><span class="stag">🍳 레시피북</span></div>
+    <h3 class="sheet-title">한식 99 레시피북</h3>
+    <p class="sheet-sub">99가지 집밥 레시피 &amp; 종이컵·큰술 계량 (한국어판)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/hansik99">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/23947457">Postype 6,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36270/">Webudding 6,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="KO" data-cat="recipe" data-sub="country" data-ch="gumroad webudding" data-search="일본 가정식 99 — the little kitchen 99가지 일본 집밥 수채화 레시피북 (한국어판) 일본 가정식 99 레시피북 99가지 일본 집밥 수채화 레시피북 (한국어판) 🍳 레시피북 한국어">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/the-little-kitchen-ko.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">일본 가정식 99 레시피북</span><span class="card-row"><span class="price-tag">$5.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="일본 가정식 99 레시피북 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/the-little-kitchen-ko.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇰🇷 한국어</span><span class="stag">🍳 레시피북</span></div>
+    <h3 class="sheet-title">일본 가정식 99 레시피북</h3>
+    <p class="sheet-sub">99가지 일본 집밥 수채화 레시피북 (한국어판)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/the-little-kitchen-ko">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36269/">Webudding 6,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="KO" data-cat="recipe" data-sub="dessert" data-ch="gumroad webudding" data-search="화과자와 킷사텐 99 교토 화과자 &amp; 쇼와 킷사텐 디저트 99종 (한국어판) 화과자와 킷사텐 99 레시피북 교토 화과자 &amp; 쇼와 킷사텐 디저트 99종 (한국어판) 🍳 레시피북 한국어">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/wagashi99-ko.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">화과자와 킷사텐 99 레시피북</span><span class="card-row"><span class="price-tag">$5.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="화과자와 킷사텐 99 레시피북 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/wagashi99-ko.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇰🇷 한국어</span><span class="stag">🍳 레시피북</span></div>
+    <h3 class="sheet-title">화과자와 킷사텐 99 레시피북</h3>
+    <p class="sheet-sub">교토 화과자 &amp; 쇼와 킷사텐 디저트 99종 (한국어판)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/wagashi99-ko">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36447/">Webudding 6,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="KO" data-cat="recipe" data-sub="country" data-ch="gumroad webudding" data-search="프랑스 가정식 99 — à la maison 99가지 프랑스 가정식 일러스트 레시피북 (한국어판) 프랑스 가정식 99 레시피북 99가지 프랑스 가정식 일러스트 레시피북 (한국어판) 🍳 레시피북 한국어">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/french99-ko.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">프랑스 가정식 99 레시피북</span><span class="card-row"><span class="price-tag">$5.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="프랑스 가정식 99 레시피북 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/french99-ko.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇰🇷 한국어</span><span class="stag">🍳 레시피북</span></div>
+    <h3 class="sheet-title">프랑스 가정식 99 레시피북</h3>
+    <p class="sheet-sub">99가지 프랑스 가정식 일러스트 레시피북 (한국어판)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/french99-ko">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36469/">Webudding 6,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="KO" data-cat="recipe" data-sub="dessert" data-ch="gumroad webudding" data-search="작은 디저트 레시피 카드북 80종 오려 쓰는 80장 디저트 레시피 카드 pdf (한국어판) 작은 디저트 80 레시피 카드북 오려 쓰는 80장 디저트 레시피 카드 pdf (한국어판) 🍳 레시피북 한국어 80장">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/dessert80-korean.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">80장</span></span>
+    <span class="card-info"><span class="card-title">작은 디저트 80 레시피 카드북</span><span class="card-row"><span class="price-tag">$5.49</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="작은 디저트 80 레시피 카드북 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/dessert80-korean.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$5.49</span><span class="stag">🇰🇷 한국어</span><span class="stag">🍳 레시피북</span><span class="stag">80장</span></div>
+    <h3 class="sheet-title">작은 디저트 80 레시피 카드북</h3>
+    <p class="sheet-sub">오려 쓰는 80장 디저트 레시피 카드 PDF (한국어판)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/dessert80-korean">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36343/">Webudding 5,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="EN" data-cat="recipe" data-sub="country" data-ch="gumroad postype webudding" data-search="hansik 99 — korean kitchen (en) 99 illustrated korean home recipes korean home cooking 99 99 illustrated korean home recipes 🍳 레시피북 english">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/hansik99-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Korean Home Cooking 99</span><span class="card-row"><span class="price-tag">$5.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-postype">Postype</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Korean Home Cooking 99 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/hansik99-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇺🇸 English</span><span class="stag">🍳 레시피북</span></div>
+    <h3 class="sheet-title">Korean Home Cooking 99</h3>
+    <p class="sheet-sub">99 illustrated Korean home recipes</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/hansik99-en">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/23947625">Postype ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36344/">Webudding 6,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="EN" data-cat="recipe" data-sub="country" data-ch="gumroad webudding" data-search="the little kitchen — japanese 99 (en) 99 illustrated japanese home recipes japanese home cooking 99 99 illustrated japanese home recipes 🍳 레시피북 english">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/the-little-kitchen-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Japanese Home Cooking 99</span><span class="card-row"><span class="price-tag">$5.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Japanese Home Cooking 99 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/the-little-kitchen-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇺🇸 English</span><span class="stag">🍳 레시피북</span></div>
+    <h3 class="sheet-title">Japanese Home Cooking 99</h3>
+    <p class="sheet-sub">99 illustrated Japanese home recipes</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/the-little-kitchen-en">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36272/">Webudding 6,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="EN" data-cat="recipe" data-sub="dessert" data-ch="gumroad webudding" data-search="wagashi &amp; kissaten 99 (en) 99 kyoto wagashi &amp; showa kissaten sweets wagashi &amp; kissaten 99 99 kyoto wagashi &amp; showa kissaten sweets 🍳 레시피북 english">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/wagashi99-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Wagashi &amp; Kissaten 99</span><span class="card-row"><span class="price-tag">$5.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Wagashi &amp; Kissaten 99 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/wagashi99-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇺🇸 English</span><span class="stag">🍳 레시피북</span></div>
+    <h3 class="sheet-title">Wagashi &amp; Kissaten 99</h3>
+    <p class="sheet-sub">99 Kyoto wagashi &amp; Showa kissaten sweets</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/wagashi99-en">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36448/">Webudding 6,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="EN" data-cat="recipe" data-sub="country" data-ch="gumroad webudding" data-search="french home cooking 99 (en) 99 french home recipes with watercolor art french home cooking 99 99 french home recipes with watercolor art 🍳 레시피북 english">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/french99-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">French Home Cooking 99</span><span class="card-row"><span class="price-tag">$5.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="French Home Cooking 99 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/french99-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇺🇸 English</span><span class="stag">🍳 레시피북</span></div>
+    <h3 class="sheet-title">French Home Cooking 99</h3>
+    <p class="sheet-sub">99 French home recipes with watercolor art</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/french99-en">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36470/">Webudding 6,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="EN" data-cat="recipe" data-sub="dessert" data-ch="gumroad postype webudding" data-search="little treats — 80 dessert cards (en) 80 printable dessert recipe cards pdf little treats 80 80 printable dessert recipe cards pdf 🍳 레시피북 english 80 cards">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/yguvw.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">80 cards</span></span>
+    <span class="card-info"><span class="card-title">Little Treats 80</span><span class="card-row"><span class="price-tag">$5.49</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-postype">Postype</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Little Treats 80 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/yguvw.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$5.49</span><span class="stag">🇺🇸 English</span><span class="stag">🍳 레시피북</span><span class="stag">80 cards</span></div>
+    <h3 class="sheet-title">Little Treats 80</h3>
+    <p class="sheet-sub">80 printable dessert recipe cards PDF</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/yguvw">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/23947977">Postype ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36265/">Webudding 5,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="JP" data-cat="recipe" data-sub="country" data-ch="gumroad postype webudding" data-search="韓国料理 99 (日本語版) 99種の韓国家庭料理イラストレシピブック 韓国の家庭料理 99 99種の韓国家庭料理イラストレシピブック 🍳 레시피북 日本語">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/hansik99-jp.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">韓国の家庭料理 99</span><span class="card-row"><span class="price-tag">$5.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-postype">Postype</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="韓国の家庭料理 99 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/hansik99-jp.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇯🇵 日本語</span><span class="stag">🍳 레시피북</span></div>
+    <h3 class="sheet-title">韓国の家庭料理 99</h3>
+    <p class="sheet-sub">99種の韓国家庭料理イラストレシピブック</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/hansik99-jp">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/23947809">Postype ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36346/">Webudding 6,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="JP" data-cat="recipe" data-sub="country" data-ch="gumroad webudding" data-search="the little kitchen — 日本家庭料理 99 99種の和食おうちごはんレシピ (日本語版) 日本の家庭料理 99 99種の和食おうちごはんレシピ 🍳 레시피북 日本語">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/the-little-kitchen-ja.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">日本の家庭料理 99</span><span class="card-row"><span class="price-tag">$5.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="日本の家庭料理 99 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/the-little-kitchen-ja.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇯🇵 日本語</span><span class="stag">🍳 레시피북</span></div>
+    <h3 class="sheet-title">日本の家庭料理 99</h3>
+    <p class="sheet-sub">99種の和食おうちごはんレシピ</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/the-little-kitchen-ja">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36271/">Webudding 6,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="JP" data-cat="recipe" data-sub="dessert" data-ch="gumroad webudding" data-search="和菓子と喫茶の甘味 99 (日本語版) 京都の和菓子と昭和の喫茶スイーツ99種 和菓子と喫茶 99 京都の和菓子と昭和の喫茶スイーツ99種 🍳 레시피북 日本語">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/wagashi99-jp.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">和菓子と喫茶 99</span><span class="card-row"><span class="price-tag">$5.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="和菓子と喫茶 99 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/wagashi99-jp.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇯🇵 日本語</span><span class="stag">🍳 레시피북</span></div>
+    <h3 class="sheet-title">和菓子と喫茶 99</h3>
+    <p class="sheet-sub">京都の和菓子と昭和の喫茶スイーツ99種</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/wagashi99-jp">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36449/">Webudding 6,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="JP" data-cat="recipe" data-sub="country" data-ch="gumroad webudding" data-search="フランスの家庭料理 99 (日本語版) 99種のフランス家庭料理レシピブック フランスの家庭料理 99 99種のフランス家庭料理レシピブック 🍳 레시피북 日本語">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/french99-jp.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">フランスの家庭料理 99</span><span class="card-row"><span class="price-tag">$5.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="フランスの家庭料理 99 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/french99-jp.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇯🇵 日本語</span><span class="stag">🍳 레시피북</span></div>
+    <h3 class="sheet-title">フランスの家庭料理 99</h3>
+    <p class="sheet-sub">99種のフランス家庭料理レシピブック</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/french99-jp">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36471/">Webudding 6,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="JP" data-cat="recipe" data-sub="dessert" data-ch="gumroad webudding" data-search="小さなデザートレシピカード80種 切って使える80枚のデザートレシピカード 小さなデザート 80 切って使える80枚のデザートレシピカード 🍳 레시피북 日本語 80枚">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/dessert80-japanese.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">80枚</span></span>
+    <span class="card-info"><span class="card-title">小さなデザート 80</span><span class="card-row"><span class="price-tag">$5.49</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="小さなデザート 80 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/dessert80-japanese.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$5.49</span><span class="stag">🇯🇵 日本語</span><span class="stag">🍳 레시피북</span><span class="stag">80枚</span></div>
+    <h3 class="sheet-title">小さなデザート 80</h3>
+    <p class="sheet-sub">切って使える80枚のデザートレシピカード</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/dessert80-japanese">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36345/">Webudding 5,000원 ↗</a></div>
+  </div>
+</article>
+      </div></div>
+    </section>
+    <section class="cat-group collapsed" data-cat="planner">
+      <button class="sec-head folder-head sec-sky" type="button" aria-expanded="false" aria-controls="panel-planner">
+        <span class="folder-ico" aria-hidden="true">📓</span><span class="folder-name">플래너 · 일기 · 스터디 ✿</span><span class="sec-lace" aria-hidden="true"></span><span class="folder-count">4개</span><span class="folder-arrow" aria-hidden="true">▶</span>
+      </button>
+      <div class="panel" id="panel-planner"><div class="grid">
+<article class="card" data-lang="KO" data-cat="planner" data-sub="planner" data-ch="gumroad postype webudding" data-search="로즈 핀턱, 소프트 헤이즈 — 만년형 플래너 날짜 자유형 플래너 &amp; 코넬 노트 (한국어판) rose pintuck 만년형 플래너 날짜 자유형 플래너 &amp; 코넬 노트 (한국어판) 📓 플래너·스터디 한국어">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/rose-pintuck-ko.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Rose Pintuck 만년형 플래너</span><span class="card-row"><span class="price-tag">$4.49</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-postype">Postype</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Rose Pintuck 만년형 플래너 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/rose-pintuck-ko.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$4.49</span><span class="stag">🇰🇷 한국어</span><span class="stag">📓 플래너·스터디</span></div>
+    <h3 class="sheet-title">Rose Pintuck 만년형 플래너</h3>
+    <p class="sheet-sub">날짜 자유형 플래너 &amp; 코넬 노트 (한국어판)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/rose-pintuck-ko">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/23919353">Postype 5,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36417/">Webudding 5,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="KO" data-cat="planner" data-sub="family" data-ch="gumroad webudding" data-search="소프트 레이스, 첫 날들 — 육아일기 우리 아기 첫 해 수유·수면·성장 기록 (한국어판) soft lace 육아일기 우리 아기 첫 해 수유·수면·성장 기록 (한국어판) 📓 플래너·스터디 한국어">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/soft-lace-first-days-ko.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Soft Lace 육아일기</span><span class="card-row"><span class="price-tag">$4.49</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Soft Lace 육아일기 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/soft-lace-first-days-ko.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$4.49</span><span class="stag">🇰🇷 한국어</span><span class="stag">📓 플래너·스터디</span></div>
+    <h3 class="sheet-title">Soft Lace 육아일기</h3>
+    <p class="sheet-sub">우리 아기 첫 해 수유·수면·성장 기록 (한국어판)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-first-days-ko">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36423/">Webudding 5,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="KO" data-cat="planner" data-sub="family" data-ch="gumroad postype" data-search="my pet&#x27;s cozy catalog — 반려동물 다이어리 예방접종·산책·건강 기록장 (한국어판) soft lace 반려동물 다이어리 예방접종·산책·건강 기록장 (한국어판) 📓 플래너·스터디 한국어">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/my-pets-cozy-catalog-ko.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Soft Lace 반려동물 다이어리</span><span class="card-row"><span class="price-tag">$3.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-postype">Postype</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Soft Lace 반려동물 다이어리 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/my-pets-cozy-catalog-ko.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🇰🇷 한국어</span><span class="stag">📓 플래너·스터디</span></div>
+    <h3 class="sheet-title">Soft Lace 반려동물 다이어리</h3>
+    <p class="sheet-sub">예방접종·산책·건강 기록장 (한국어판)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/my-pets-cozy-catalog-ko">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/23919386">Postype 4,000P ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="KO" data-cat="planner" data-sub="family" data-ch="gumroad postype webudding" data-search="굿모닝, 굿나잇! 아이 생활 루틴 차트북 아침·저녁 습관 스티커 차트 40쪽 (한국어판) 굿모닝, 굿나잇! 생활 루틴 차트북 아침·저녁 습관 스티커 차트 40쪽 (한국어판) 📓 플래너·스터디 한국어 40쪽">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/kids-routine-chart-korean.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">40쪽</span></span>
+    <span class="card-info"><span class="card-title">굿모닝, 굿나잇! 생활 루틴 차트북</span><span class="card-row"><span class="price-tag">$3.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-postype">Postype</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="굿모닝, 굿나잇! 생활 루틴 차트북 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/kids-routine-chart-korean.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🇰🇷 한국어</span><span class="stag">📓 플래너·스터디</span><span class="stag">40쪽</span></div>
+    <h3 class="sheet-title">굿모닝, 굿나잇! 생활 루틴 차트북</h3>
+    <p class="sheet-sub">아침·저녁 습관 스티커 차트 40쪽 (한국어판)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/kids-routine-chart-korean">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/23946116">Postype 3,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36273/">Webudding 3,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="EN" data-cat="planner" data-sub="planner" data-ch="gumroad webudding" data-search="rose pintuck — undated planner (en) undated daily/weekly + cornell notes rose pintuck undated planner undated daily/weekly + cornell notes 📓 플래너·스터디 english">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/rose-pintuck-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Rose Pintuck Undated Planner</span><span class="card-row"><span class="price-tag">$4.49</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Rose Pintuck Undated Planner 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/rose-pintuck-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$4.49</span><span class="stag">🇺🇸 English</span><span class="stag">📓 플래너·스터디</span></div>
+    <h3 class="sheet-title">Rose Pintuck Undated Planner</h3>
+    <p class="sheet-sub">Undated daily/weekly + Cornell notes</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/rose-pintuck-en">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36418/">Webudding 5,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="EN" data-cat="planner" data-sub="planner" data-ch="gumroad postype webudding" data-search="soft lace — 90-day mood diary cozy 90-day emotion &amp; gratitude journal (108p) soft lace mood diary cozy 90-day emotion &amp; gratitude journal (108p) 📓 플래너·스터디 english 108p">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/soft-lace-zero-energy-mood-diary.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">108p</span></span>
+    <span class="card-info"><span class="card-title">Soft Lace Mood Diary</span><span class="card-row"><span class="price-tag">$4.49</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-postype">Postype</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Soft Lace Mood Diary 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/soft-lace-zero-energy-mood-diary.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$4.49</span><span class="stag">🇺🇸 English</span><span class="stag">📓 플래너·스터디</span><span class="stag">108p</span></div>
+    <h3 class="sheet-title">Soft Lace Mood Diary</h3>
+    <p class="sheet-sub">Cozy 90-day emotion &amp; gratitude journal (108p)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-zero-energy-mood-diary">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/23919417">Postype ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36349/">Webudding 4,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="EN" data-cat="planner" data-sub="family" data-ch="gumroad webudding" data-search="soft lace, first days — baby diary (en) first-year baby care &amp; memory journal soft lace baby diary first-year baby care &amp; memory journal 📓 플래너·스터디 english">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/soft-lace-first-days-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Soft Lace Baby Diary</span><span class="card-row"><span class="price-tag">$4.49</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Soft Lace Baby Diary 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/soft-lace-first-days-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$4.49</span><span class="stag">🇺🇸 English</span><span class="stag">📓 플래너·스터디</span></div>
+    <h3 class="sheet-title">Soft Lace Baby Diary</h3>
+    <p class="sheet-sub">First-year baby care &amp; memory journal</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-first-days-en">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36424/">Webudding 5,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="EN" data-cat="planner" data-sub="family" data-ch="gumroad" data-search="my pet&#x27;s cozy catalog (en) vet, grooming &amp; daily memory pages soft lace pet diary vet, grooming &amp; daily memory pages 📓 플래너·스터디 english">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/my-pets-cozy-catalog-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Soft Lace Pet Diary</span><span class="card-row"><span class="price-tag">$3.99</span><span class="ch ch-gumroad">Gumroad</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Soft Lace Pet Diary 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/my-pets-cozy-catalog-en.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🇺🇸 English</span><span class="stag">📓 플래너·스터디</span></div>
+    <h3 class="sheet-title">Soft Lace Pet Diary</h3>
+    <p class="sheet-sub">Vet, grooming &amp; daily memory pages</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/my-pets-cozy-catalog-en">Gumroad ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="EN" data-cat="planner" data-sub="family" data-ch="gumroad webudding" data-search="good morning, good night — kids chart 40p morning &amp; bedtime routine chart book good morning, good night! routine chart 40p morning &amp; bedtime routine chart book 📓 플래너·스터디 english 40p">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/knhmzz.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">40p</span></span>
+    <span class="card-info"><span class="card-title">Good Morning, Good Night! Routine Chart</span><span class="card-row"><span class="price-tag">$3.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Good Morning, Good Night! Routine Chart 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/knhmzz.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🇺🇸 English</span><span class="stag">📓 플래너·스터디</span><span class="stag">40p</span></div>
+    <h3 class="sheet-title">Good Morning, Good Night! Routine Chart</h3>
+    <p class="sheet-sub">40p morning &amp; bedtime routine chart book</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/knhmzz">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36233/">Webudding 3,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="EN" data-cat="planner" data-sub="planner" data-ch="gumroad" data-search="bori annual diary &amp; sticker bundle (en) 104-page hyperlinked diary pdf · 100 character stickers · 12 monthly outfits bori annual diary &amp; sticker bundle 다이어리 pdf · 스티커 100종 · 월별 의상 12종 📓 플래너·스터디 english 104p">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/bori-annual-diary-bundle.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">104p</span></span>
+    <span class="card-info"><span class="card-title">Bori Annual Diary &amp; Sticker Bundle</span><span class="card-row"><span class="price-tag">$4.99</span><span class="ch ch-gumroad">Gumroad</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Bori Annual Diary &amp; Sticker Bundle 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/bori-annual-diary-bundle.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$4.99</span><span class="stag">🇺🇸 English</span><span class="stag">📓 플래너·스터디</span><span class="stag">104p</span></div>
+    <h3 class="sheet-title">Bori Annual Diary &amp; Sticker Bundle</h3>
+    <p class="sheet-sub">104-page diary PDF + 100 character stickers + 12 monthly outfits</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/bori-annual-diary-bundle">Gumroad ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="JP" data-cat="planner" data-sub="planner" data-ch="gumroad webudding" data-search="rose pintuck — 日付フリープランナー 日付フリープランナー＆コーネルノート rose pintuck 日付フリープランナー 日付フリープランナー＆コーネルノート 📓 플래너·스터디 日本語">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/rose-pintuck-jp.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Rose Pintuck 日付フリープランナー</span><span class="card-row"><span class="price-tag">$4.49</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Rose Pintuck 日付フリープランナー 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/rose-pintuck-jp.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$4.49</span><span class="stag">🇯🇵 日本語</span><span class="stag">📓 플래너·스터디</span></div>
+    <h3 class="sheet-title">Rose Pintuck 日付フリープランナー</h3>
+    <p class="sheet-sub">日付フリープランナー＆コーネルノート</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/rose-pintuck-jp">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36419/">Webudding 5,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="JP" data-cat="planner" data-sub="family" data-ch="gumroad webudding" data-search="ソフトレース、はじめての日々 赤ちゃんの毎日を記録する育児手帳 (日本語版) ソフトレース 育児日記 赤ちゃんの毎日を記録する育児手帳 📓 플래너·스터디 日本語">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/soft-lace-first-days-jp.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">ソフトレース 育児日記</span><span class="card-row"><span class="price-tag">$4.49</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="ソフトレース 育児日記 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/soft-lace-first-days-jp.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$4.49</span><span class="stag">🇯🇵 日本語</span><span class="stag">📓 플래너·스터디</span></div>
+    <h3 class="sheet-title">ソフトレース 育児日記</h3>
+    <p class="sheet-sub">赤ちゃんの毎日を記録する育児手帳</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-first-days-jp">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36425/">Webudding 5,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="JP" data-cat="planner" data-sub="family" data-ch="gumroad" data-search="my pet&#x27;s cozy catalog (日本語版) 通院・ケア・思い出をまとめる手帳 ソフトレース ペット手帳 通院・ケア・思い出をまとめる手帳 📓 플래너·스터디 日本語">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/my-pets-cozy-catalog-jp.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">ソフトレース ペット手帳</span><span class="card-row"><span class="price-tag">$3.99</span><span class="ch ch-gumroad">Gumroad</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="ソフトレース ペット手帳 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/my-pets-cozy-catalog-jp.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🇯🇵 日本語</span><span class="stag">📓 플래너·스터디</span></div>
+    <h3 class="sheet-title">ソフトレース ペット手帳</h3>
+    <p class="sheet-sub">通院・ケア・思い出をまとめる手帳</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/my-pets-cozy-catalog-jp">Gumroad ↗</a></div>
+  </div>
+</article>
+      </div></div>
+    </section>
+    <section class="cat-group collapsed" data-cat="medical">
+      <button class="sec-head folder-head sec-lav" type="button" aria-expanded="false" aria-controls="panel-medical">
+        <span class="folder-ico" aria-hidden="true">📚</span><span class="folder-name">단어집 ✿</span><span class="sec-lace" aria-hidden="true"></span><span class="folder-count">1개</span><span class="folder-arrow" aria-hidden="true">▶</span>
+      </button>
+      <div class="panel" id="panel-medical"><div class="grid">
+<article class="card" data-lang="KO" data-cat="medical" data-sub="med" data-ch="gumroad postype" data-search="간호대 의학용어 &amp; 실습 약어 단어집 869개 용어·약어 + 점선 포켓카드 47장 (130p) 간호대 의학용어 &amp; 약어 단어집 869개 용어·약어 + 점선 포켓카드 47장 (130p) 🏥 의학·간호 한국어 130p">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/medical-vocab-ko.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">130p</span></span>
+    <span class="card-info"><span class="card-title">간호대 의학용어 &amp; 약어 단어집</span><span class="card-row"><span class="price-tag">$4.49</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-postype">Postype</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="간호대 의학용어 &amp; 약어 단어집 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/medical-vocab-ko.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$4.49</span><span class="stag">🇰🇷 한국어</span><span class="stag">🏥 의학·간호</span><span class="stag">130p</span></div>
+    <h3 class="sheet-title">간호대 의학용어 &amp; 약어 단어집</h3>
+    <p class="sheet-sub">869개 용어·약어 + 점선 포켓카드 47장 (130p)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/medical-vocab-ko">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/23919331">Postype 5,000P ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="JP" data-cat="medical" data-sub="med" data-ch="gumroad postype" data-search="看護 医学用語＆実習略語 単語帳 869語＋切り取りポケットカード47枚 (134p) 看護 医学用語＆略語 単語帳 869語＋切り取りポケットカード47枚 (134p) 🏥 의학·간호 日本語 134p">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/medical-vocab-jp.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">134p</span></span>
+    <span class="card-info"><span class="card-title">看護 医学用語＆略語 単語帳</span><span class="card-row"><span class="price-tag">$4.49</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-postype">Postype</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="看護 医学用語＆略語 単語帳 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/medical-vocab-jp.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$4.49</span><span class="stag">🇯🇵 日本語</span><span class="stag">🏥 의학·간호</span><span class="stag">134p</span></div>
+    <h3 class="sheet-title">看護 医学用語＆略語 単語帳</h3>
+    <p class="sheet-sub">869語＋切り取りポケットカード47枚 (134p)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/medical-vocab-jp">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/23945961">Postype ↗</a></div>
+  </div>
+</article>
+      </div></div>
+    </section>
+    <section class="cat-group collapsed" data-cat="coloring">
+      <button class="sec-head folder-head sec-butter" type="button" aria-expanded="false" aria-controls="panel-coloring">
+        <span class="folder-ico" aria-hidden="true">🎨</span><span class="folder-name">색칠공부 · 드로잉 ❀</span><span class="sec-lace" aria-hidden="true"></span><span class="folder-count">7개</span><span class="folder-arrow" aria-hidden="true">▶</span>
+      </button>
+      <div class="panel" id="panel-coloring"><div class="grid">
+<article class="card" data-lang="ALL" data-cat="coloring" data-sub="softlace kdp" data-ch="gumroad amazon webudding" data-search="soft lace, zero energy — coloring vol.1 디지털 pdf ($2.99) · 아마존 종이책 ($9.99) soft lace 색칠공부 vol.1 디지털 pdf ($2.99) · 아마존 종이책 ($9.99) 🎨 색칠공부·오라클 언어무관">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/soft-lace-zero-energy.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Soft Lace 색칠공부 Vol.1</span><span class="card-row"><span class="price-tag">$2.99 / $9.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-amazon">Amazon</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Soft Lace 색칠공부 Vol.1 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/soft-lace-zero-energy.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$2.99 / $9.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span></div>
+    <h3 class="sheet-title">Soft Lace 색칠공부 Vol.1</h3>
+    <p class="sheet-sub">디지털 PDF ($2.99) · 아마존 종이책 ($9.99)</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-zero-energy">Gumroad PDF ↗</a><a class="link-btn amazon" href="https://www.amazon.com/dp/B0HWXKMV66">Amazon 종이책 ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36178/">Webudding 3,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="coloring" data-sub="softlace" data-ch="gumroad webudding" data-search="midnight snacks, soft pajamas — vol.2 포근한 야식 &amp; 파자마 무드 색칠공부 soft lace 색칠공부 vol.2 포근한 야식 &amp; 파자마 무드 색칠공부 🎨 색칠공부·오라클 언어무관">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/midnight-snacks-soft-pajamas.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Soft Lace 색칠공부 Vol.2</span><span class="card-row"><span class="price-tag">$2.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Soft Lace 색칠공부 Vol.2 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/midnight-snacks-soft-pajamas.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span></div>
+    <h3 class="sheet-title">Soft Lace 색칠공부 Vol.2</h3>
+    <p class="sheet-sub">포근한 야식 &amp; 파자마 무드 색칠공부</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/midnight-snacks-soft-pajamas">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36179/">Webudding 3,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="coloring" data-sub="softlace" data-ch="gumroad webudding" data-search="romantic daydream (b-1) 코케트·레이스 감성 색칠공부 romantic daydream 코케트·레이스 감성 색칠공부 🎨 색칠공부·오라클 언어무관">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/romantic-daydream.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Romantic Daydream</span><span class="card-row"><span class="price-tag">$2.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Romantic Daydream 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/romantic-daydream.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span></div>
+    <h3 class="sheet-title">Romantic Daydream</h3>
+    <p class="sheet-sub">코케트·레이스 감성 색칠공부</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/romantic-daydream">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36231/">Webudding 3,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="coloring" data-sub="softlace" data-ch="gumroad webudding" data-search="late night, soft lace (b-2) 밤 감성 레이스 &amp; 디저트 색칠공부 late night, soft lace 밤 감성 레이스 &amp; 디저트 색칠공부 🎨 색칠공부·오라클 언어무관">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/late-night-soft-lace.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Late Night, Soft Lace</span><span class="card-row"><span class="price-tag">$2.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Late Night, Soft Lace 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/late-night-soft-lace.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span></div>
+    <h3 class="sheet-title">Late Night, Soft Lace</h3>
+    <p class="sheet-sub">밤 감성 레이스 &amp; 디저트 색칠공부</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/late-night-soft-lace">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36232/">Webudding 3,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="coloring" data-sub="extra" data-ch="gumroad webudding" data-search="soft lace — activity book 95p 색칠·미로·퍼즐이 담긴 95쪽 액티비티북 soft lace 액티비티북 색칠·미로·퍼즐이 담긴 95쪽 액티비티북 🎨 색칠공부·오라클 언어무관 95p">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/soft-lace-activity-book.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">95p</span></span>
+    <span class="card-info"><span class="card-title">Soft Lace 액티비티북</span><span class="card-row"><span class="price-tag">$4.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Soft Lace 액티비티북 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/soft-lace-activity-book.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$4.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span><span class="stag">95p</span></div>
+    <h3 class="sheet-title">Soft Lace 액티비티북</h3>
+    <p class="sheet-sub">색칠·미로·퍼즐이 담긴 95쪽 액티비티북</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-activity-book">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36182/">Webudding 5,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="coloring" data-sub="extra" data-ch="gumroad webudding" data-search="soft lace — postcard book 30 오려서 보내는 30장 색칠 엽서북 soft lace 엽서북 오려서 보내는 30장 색칠 엽서북 🎨 색칠공부·오라클 언어무관 30장">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/soft-lace-postcard-book.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">30장</span></span>
+    <span class="card-info"><span class="card-title">Soft Lace 엽서북</span><span class="card-row"><span class="price-tag">$3.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Soft Lace 엽서북 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/soft-lace-postcard-book.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span><span class="stag">30장</span></div>
+    <h3 class="sheet-title">Soft Lace 엽서북</h3>
+    <p class="sheet-sub">오려서 보내는 30장 색칠 엽서북</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-postcard-book">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36184/">Webudding 3,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="coloring" data-sub="extra" data-ch="gumroad" data-search="bori's christmas postcards 12 christmas postcard fronts + write-on back · 106×154mm bori's christmas postcards 보리 크리스마스 엽서 12종 앞면 + 뒷면 🎨 색칠공부·오라클 언어무관 엽서 13p">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/bori-christmas-postcards.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">13p</span></span>
+    <span class="card-info"><span class="card-title">Bori's Christmas Postcards</span><span class="card-row"><span class="price-tag">$3.99</span><span class="ch ch-gumroad">Gumroad</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Bori's Christmas Postcards 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/bori-christmas-postcards.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span><span class="stag">엽서 · 13p</span></div>
+    <h3 class="sheet-title">Bori's Christmas Postcards</h3>
+    <p class="sheet-sub">12 Christmas postcard fronts + write-on back · 106×154 mm print PDF</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/bori-christmas-postcards">Gumroad ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="coloring" data-sub="softlace" data-ch="gumroad webudding" data-search="soft lace vintage — complete set 인기 색칠공부·빈티지 컬렉션 묶음팩 soft lace 빈티지 세트 인기 색칠공부·빈티지 컬렉션 묶음팩 🎨 색칠공부·오라클 언어무관">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/soft-lace-vintage-complete-set.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Soft Lace 빈티지 세트</span><span class="card-row"><span class="price-tag">$7.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Soft Lace 빈티지 세트 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/soft-lace-vintage-complete-set.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$7.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span></div>
+    <h3 class="sheet-title">Soft Lace 빈티지 세트</h3>
+    <p class="sheet-sub">인기 색칠공부·빈티지 컬렉션 묶음팩</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-vintage-complete-set">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36348/">Webudding 9,000원 ↗</a></div>
+  </div>
+</article>
+      </div></div>
+    </section>
+    <section class="cat-group collapsed" data-cat="sticker">
+      <button class="sec-head folder-head sec-rose" type="button" aria-expanded="false" aria-controls="panel-sticker">
+        <span class="folder-ico" aria-hidden="true">🎀</span><span class="folder-name">스티커 · 포토프레임 ♡</span><span class="sec-lace" aria-hidden="true"></span><span class="folder-count">5개</span><span class="folder-arrow" aria-hidden="true">▶</span>
+      </button>
+      <div class="panel" id="panel-sticker"><div class="grid">
+<article class="card" data-lang="ALL" data-cat="sticker" data-sub="house" data-ch="gumroad webudding" data-search="cozy house decor kit 48 하우스 꾸미기 스티커 &amp; 소품 48종 cozy house 집꾸미기 스티커 하우스 꾸미기 스티커 &amp; 소품 48종 🎀 스티커·포토프레임 언어무관 48종">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/cozy-house-decor-kit.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">48종</span></span>
+    <span class="card-info"><span class="card-title">Cozy House 집꾸미기 스티커</span><span class="card-row"><span class="price-tag">$4.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Cozy House 집꾸미기 스티커 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/cozy-house-decor-kit.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$4.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎀 스티커·포토프레임</span><span class="stag">48종</span></div>
+    <h3 class="sheet-title">Cozy House 집꾸미기 스티커</h3>
+    <p class="sheet-sub">하우스 꾸미기 스티커 &amp; 소품 48종</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/cozy-house-decor-kit">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36239/">Webudding 4,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="sticker" data-sub="house" data-ch="gumroad webudding" data-search="soft rooms, no plans — house stickers 코케트 하우스 png 스티커 30종 + 텍스처 8종 soft rooms 하우스 스티커 코케트 하우스 png 스티커 30종 + 텍스처 8종 🎀 스티커·포토프레임 언어무관">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/soft-rooms-no-plans.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Soft Rooms 하우스 스티커</span><span class="card-row"><span class="price-tag">$2.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Soft Rooms 하우스 스티커 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/soft-rooms-no-plans.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎀 스티커·포토프레임</span></div>
+    <h3 class="sheet-title">Soft Rooms 하우스 스티커</h3>
+    <p class="sheet-sub">코케트 하우스 PNG 스티커 30종 + 텍스처 8종</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-rooms-no-plans">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36266/">Webudding 2,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="sticker" data-sub="house" data-ch="gumroad webudding" data-search="the slow bakery lane — stickers 베이커리 일러스트 투명 png 스티커 slow bakery 베이커리 스티커 베이커리 일러스트 투명 png 스티커 🎀 스티커·포토프레임 언어무관">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/the-slow-bakery-lane.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Slow Bakery 베이커리 스티커</span><span class="card-row"><span class="price-tag">$2.49</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Slow Bakery 베이커리 스티커 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/the-slow-bakery-lane.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$2.49</span><span class="stag">🎨 언어무관</span><span class="stag">🎀 스티커·포토프레임</span></div>
+    <h3 class="sheet-title">Slow Bakery 베이커리 스티커</h3>
+    <p class="sheet-sub">베이커리 일러스트 투명 PNG 스티커</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/the-slow-bakery-lane">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36267/">Webudding 2,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="sticker" data-sub="char" data-ch="gumroad webudding" data-search="y2k angel bunny sticker pack (20) 천사 토끼 y2k png 스티커 20종 y2k angel bunny 스티커 천사 토끼 y2k png 스티커 20종 🎀 스티커·포토프레임 언어무관 20종">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/y2k-angel-bunny-stickers.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">20종</span></span>
+    <span class="card-info"><span class="card-title">Y2K Angel Bunny 스티커</span><span class="card-row"><span class="price-tag">$1.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Y2K Angel Bunny 스티커 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/y2k-angel-bunny-stickers.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$1.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎀 스티커·포토프레임</span><span class="stag">20종</span></div>
+    <h3 class="sheet-title">Y2K Angel Bunny 스티커</h3>
+    <p class="sheet-sub">천사 토끼 Y2K PNG 스티커 20종</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/y2k-angel-bunny-stickers">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36234/">Webudding 1,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="sticker" data-sub="" data-ch="gumroad webudding" data-search="balletcore letter set 인쇄·굿노트 겸용 편지지 8 · 봉투 4 · 씰 16 balletcore 레터 세트 인쇄·굿노트 겸용 편지지 8 · 봉투 4 · 씰 16 🎀 스티커·포토프레임 언어무관">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/balletcore-letter-set.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">Balletcore 레터 세트</span><span class="card-row"><span class="price-tag">$3.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Balletcore 레터 세트 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/balletcore-letter-set.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎀 스티커·포토프레임</span></div>
+    <h3 class="sheet-title">Balletcore 레터 세트</h3>
+    <p class="sheet-sub">인쇄·굿노트 겸용 편지지 8 · 봉투 4 · 씰 16</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/balletcore-letter-set">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36238/">Webudding 3,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="sticker" data-sub="char" data-ch="gumroad webudding" data-search="bori character sticker pack 100 transparent png stickers bori 캐릭터 스티커 100종 bori character sticker pack 스티커 100종 🎀 스티커·포토프레임 언어무관 100종 보리">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/bori-character-sticker-pack.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">100종</span></span>
+    <span class="card-info"><span class="card-title">Bori Character Sticker Pack</span><span class="card-row"><span class="price-tag">$2.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Bori Character Sticker Pack 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/bori-character-sticker-pack.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎀 스티커·포토프레임</span><span class="stag">100종</span></div>
+    <h3 class="sheet-title">Bori Character Sticker Pack</h3>
+    <p class="sheet-sub">100 transparent PNG character stickers · RGBA</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/bori-character-sticker-pack">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36641/">Webudding 3,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="sticker" data-sub="char" data-ch="gumroad webudding" data-search="bori monthly outfits sticker pack 12 monthly outfit stickers · transparent png bori 월별 의상 스티커 12종 bori monthly outfits sticker pack 월별 의상 스티커 12종 🎀 스티커·포토프레임 언어무관 12종 보리">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/bori-monthly-outfits-sticker-pack.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">12종</span></span>
+    <span class="card-info"><span class="card-title">Bori Monthly Outfits Sticker Pack</span><span class="card-row"><span class="price-tag">$1.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Bori Monthly Outfits Sticker Pack 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/bori-monthly-outfits-sticker-pack.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$1.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎀 스티커·포토프레임</span><span class="stag">12종</span></div>
+    <h3 class="sheet-title">Bori Monthly Outfits Sticker Pack</h3>
+    <p class="sheet-sub">12 monthly outfit stickers · transparent PNG · January–December</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/bori-monthly-outfits-sticker-pack">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36642/">Webudding 2,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="sticker" data-sub="house char" data-ch="webudding" data-search="mini dessert stickers 미니 디저트 스티커 15종 · 투명 png + 잘라쓰는 스티커 시트 미니 디저트 스티커 15종 미니 디저트 스티커 🎀 스티커·포토프레임 언어무관 15종 디저트 케이크 마카롱 푸딩 파르페 다꾸">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/mini-dessert-stickers.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">15종</span></span>
+    <span class="card-info"><span class="card-title">미니 디저트 스티커</span><span class="card-row"><span class="price-tag">1,000원</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="미니 디저트 스티커 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/mini-dessert-stickers.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">1,000원</span><span class="stag">🎨 언어무관</span><span class="stag">🎀 스티커·포토프레임</span><span class="stag">15종</span></div>
+    <h3 class="sheet-title">미니 디저트 스티커</h3>
+    <p class="sheet-sub">투명 PNG 15종 + 잘라쓰는 스티커 시트 1장</p>
+    <div class="sheet-links"><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36388/">Webudding 1,000원 ↗</a></div>
+  </div>
+</article>
+      </div></div>
+    </section>
+    <section class="cat-group collapsed" data-cat="wallpaper">
+      <button class="sec-head folder-head sec-lav" type="button" aria-expanded="false" aria-controls="panel-wallpaper">
+        <span class="folder-ico" aria-hidden="true">📱</span><span class="folder-name">배경화면 · 브러시 ☆</span><span class="sec-lace" aria-hidden="true"></span><span class="folder-count">4개</span><span class="folder-arrow" aria-hidden="true">▶</span>
+      </button>
+      <div class="panel" id="panel-wallpaper"><div class="grid">
+<article class="card" data-lang="ALL" data-cat="wallpaper" data-sub="" data-ch="gumroad webudding" data-search="pencil wallpaper complete bundle (62종) 폰·태블릿·pc 배경화면 &amp; 위젯 62종 풀세트 pencil 배경화면 풀세트 폰·태블릿·pc 배경화면 &amp; 위젯 62종 풀세트 📱 배경·브러시 언어무관 62종">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/pencil-wallpaper-complete.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">62종</span></span>
+    <span class="card-info"><span class="card-title">Pencil 배경화면 풀세트</span><span class="card-row"><span class="price-tag">$4.49</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Pencil 배경화면 풀세트 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/pencil-wallpaper-complete.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$4.49</span><span class="stag">🎨 언어무관</span><span class="stag">📱 배경·브러시</span><span class="stag">62종</span></div>
+    <h3 class="sheet-title">Pencil 배경화면 풀세트</h3>
+    <p class="sheet-sub">폰·태블릿·PC 배경화면 &amp; 위젯 62종 풀세트</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/pencil-wallpaper-complete">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36430/">Webudding 4,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="wallpaper" data-sub="" data-ch="gumroad webudding" data-search="pencil wallpaper starter pack (16종) 폰 배경 6종 + 위젯 10종 스타터팩 pencil 배경화면 스타터 폰 배경 6종 + 위젯 10종 스타터팩 📱 배경·브러시 언어무관 16종">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/pencil-wallpaper-starter.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">16종</span></span>
+    <span class="card-info"><span class="card-title">Pencil 배경화면 스타터</span><span class="card-row"><span class="price-tag">$2.49</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Pencil 배경화면 스타터 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/pencil-wallpaper-starter.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$2.49</span><span class="stag">🎨 언어무관</span><span class="stag">📱 배경·브러시</span><span class="stag">16종</span></div>
+    <h3 class="sheet-title">Pencil 배경화면 스타터</h3>
+    <p class="sheet-sub">폰 배경 6종 + 위젯 10종 스타터팩</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/pencil-wallpaper-starter">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36426/">Webudding 2,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="wallpaper" data-sub="" data-ch="gumroad webudding" data-search="2027 illustrated calendar 12달 수채화 일러스트 달력 pdf 2027 일러스트 달력 12달 수채화 일러스트 달력 pdf 📱 배경·브러시 언어무관">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/2027-illustrated-calendar.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"></span>
+    <span class="card-info"><span class="card-title">2027 일러스트 달력</span><span class="card-row"><span class="price-tag">$3.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="2027 일러스트 달력 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/2027-illustrated-calendar.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🎨 언어무관</span><span class="stag">📱 배경·브러시</span></div>
+    <h3 class="sheet-title">2027 일러스트 달력</h3>
+    <p class="sheet-sub">12달 수채화 일러스트 달력 PDF</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/2027-illustrated-calendar">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36230/">Webudding 3,000원 ↗</a></div>
+  </div>
+</article>
+<article class="card" data-lang="ALL" data-cat="wallpaper" data-sub="" data-ch="gumroad webudding" data-search="procreate kit — 50 stamps / 150 colours 레이스·리본 스탬프 50종 &amp; 150컬러 팔레트 procreate 브러시 &amp; 팔레트 키트 레이스·리본 스탬프 50종 &amp; 150컬러 팔레트 📱 배경·브러시 언어무관 50종">
+  <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="card-thumb"><img src="thumbs/procreate-kit-50-stamps.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">50종</span></span>
+    <span class="card-info"><span class="card-title">Procreate 브러시 &amp; 팔레트 키트</span><span class="card-row"><span class="price-tag">$4.99</span><span class="ch ch-gumroad">Gumroad</span><span class="ch ch-webudding">Webudding</span></span></span>
+  </button>
+  <div class="card-detail" role="dialog" aria-label="Procreate 브러시 &amp; 팔레트 키트 상세">
+    <button class="sheet-close" type="button" aria-label="닫기">×</button>
+    <div class="sheet-thumb"><img src="thumbs/procreate-kit-50-stamps.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+    <div class="sheet-tags"><span class="price-tag">$4.99</span><span class="stag">🎨 언어무관</span><span class="stag">📱 배경·브러시</span><span class="stag">50종</span></div>
+    <h3 class="sheet-title">Procreate 브러시 &amp; 팔레트 키트</h3>
+    <p class="sheet-sub">레이스·리본 스탬프 50종 &amp; 150컬러 팔레트</p>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/procreate-kit-50-stamps">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36240/">Webudding 5,000원 ↗</a></div>
+  </div>
+</article>
+      </div></div>
+    </section>
+  </div>
+  <div id="emptyState" class="empty" style="display:none">찾는 상품이 없어요. 다른 키워드로 검색해 보세요!</div>
+  <p class="foot-note">✿ 항목을 누르면 설명과 구매 링크가 열려요 ♡ ✿</p>
+</div>
+<div id="sheetBackdrop" class="sheet-backdrop" aria-hidden="true"></div>
+
+<script>
+/* ribbonette shop — v3 (접이식 폴더 아코디언 + 2단 필터 + 2열 표지 그리드)
+   · 대분류 추가: CATS 배열에 한 줄 추가 → 칩·폴더 자동 생성
+   · 서브(시리즈) 추가: SUBS[cat] 배열에 한 줄 추가 → 서브칩 자동 생성
+   · 상품 추가: #content 안에 .card 한 개 추가
+       data-lang="KO|EN|JP|ALL"  data-cat="대분류 id"  data-sub="서브 id 서브 id"
+       data-ch="gumroad postype amazon"  data-search="검색어…"
+     → 해당 언어·대분류·서브에 자동 분류됨
+   · 서브 규칙: match:"amazon" → 채널(data-ch)에 amazon 링크가 있으면 자동 포함 (실물책 KDP 등)
+                scope:"all"   → 다른 대분류에 있어도 data-sub 로 모아 보여 줌 (포토프레임 등)
+   · 폴더(아코디언): 초기엔 🎁 무료만 열림. 대분류 칩을 누르거나 검색하면 해당 폴더 자동 펼침.
+     열림 상태는 openState, 검색 중 수동으로 접은 폴더는 searchClosed 로 기억.
+   · 장식 기호는 폰트 미지원(□) 없는 것만 사용: ♡ ✿ ❀ ☆ ·  (미지원 기호 금지 — 새 기호 추가 전 캔버스 토후 검사로 확인) */
+const CATS = [
+  { id:'free', label:'🎁 무료', tone:'sec-mint',
+    titles:{KO:'🎁 무료 나눔 ♡', EN:'🎁 Freebies ♡', JP:'🎁 無料配布 ♡', ALL:'🎁 무료 나눔 ♡'} },
+  { id:'recipe', label:'🍳 레시피북', tone:'sec-rose',
+    titles:{KO:'🍳 레시피북 ✿', EN:'🍳 Recipes ✿', JP:'🍳 レシピ ✿', ALL:'🍳 레시피북 ✿'} },
+  { id:'planner', label:'📓 플래너·스터디', tone:'sec-sky',
+    titles:{KO:'📓 플래너 · 일기 · 스터디 ✿', EN:'📓 Planners & Study ✿', JP:'📓 プランナー · 手帳 ✿', ALL:'📓 플래너 · 일기 · 스터디 ✿'} },
+  { id:'medical', label:'📚 단어집', tone:'sec-lav',
+    titles:{KO:'📚 단어집 ✿', EN:'📚 Vocabulary ✿', JP:'📚 単語帳 ✿', ALL:'📚 단어집 ✿'} },
+  { id:'coloring', label:'🎨 색칠공부·오라클', tone:'sec-butter',
+    titles:{KO:'🎨 색칠공부 · 드로잉 ❀', EN:'🎨 Coloring & Drawing ❀', JP:'🎨 ぬりえ・ドローイング ❀', ALL:'🎨 색칠공부 · 드로잉 ❀'} },
+  { id:'sticker', label:'🎀 스티커·포토프레임', tone:'sec-rose',
+    titles:{KO:'🎀 스티커 · 포토프레임 ♡', EN:'🎀 Stickers & Photoframes ♡', JP:'🎀 ステッカー・フォトフレーム ♡', ALL:'🎀 스티커 · 포토프레임 ♡'} },
+  { id:'wallpaper', label:'📱 배경·브러시', tone:'sec-lav',
+    titles:{KO:'📱 배경화면 · 브러시 ☆', EN:'📱 Wallpapers & Brushes ☆', JP:'📱 壁紙・ブラシ ☆', ALL:'📱 배경화면 · 브러시 ☆'} }
+];
+
+const SUBS = {
+  recipe: [
+    { id:'all', label:'전체' },
+    { id:'country', label:'가정식' },
+    { id:'dessert', label:'디저트/카페' }
+  ],
+  planner: [
+    { id:'all', label:'전체' },
+    { id:'planner', label:'플래너·다이어리' },
+    { id:'study', label:'스터디', scope:'all' },
+    { id:'family', label:'육아·반려동물' }
+  ],
+  medical: [
+    { id:'all', label:'전체' },
+    { id:'med', label:'의학·간호' },
+    { id:'lang', label:'국가별' },
+    { id:'etc', label:'기타' }
+  ],
+  coloring: [
+    { id:'all', label:'전체' },
+    { id:'softlace', label:'Soft Lace 시리즈' },
+    { id:'extra', label:'엽서·액티비티' },
+    { id:'kdp', label:'실물책(KDP)', match:'amazon' }
+  ],
+  sticker: [
+    { id:'all', label:'전체' },
+    { id:'house', label:'하우스·베이커리' },
+    { id:'char', label:'캐릭터 스티커' },
+    { id:'frame', label:'포토프레임', scope:'all' }
+  ]
+};
+
+/* 폴더 배지 단위 · 모두 펼치기/접기 라벨 (언어별) */
+const COUNT_UNIT = { KO:'개', EN:' items', JP:'件', ALL:'개' };
+const FOLD_LABEL = {
+  KO:{ open:'모두 펼치기', close:'모두 접기' },
+  EN:{ open:'Expand all', close:'Collapse all' },
+  JP:{ open:'すべて開く', close:'すべて閉じる' },
+  ALL:{ open:'모두 펼치기', close:'모두 접기' }
+};
+
+(function(){
+  var curLang = 'KO', curCat = 'all', curSub = 'all', curQuery = '';
+  var openCard = null;
+  /* 폴더 열림 상태 — 첫 화면은 맨 위 '🎁 무료'만 열고 나머지는 접혀 있음 */
+  var openState = { free: true };
+  /* 검색 중 사용자가 직접 접은 폴더(검색어를 새로 입력하면 초기화) */
+  var searchClosed = {};
+
+  var topicsEl = document.getElementById('topics');
+  var subRow = document.getElementById('subrow');
+  var subEl = document.getElementById('subchips');
+  var searchNote = document.getElementById('searchNote');
+  var emptyEl = document.getElementById('emptyState');
+  var qEl = document.getElementById('q');
+  var backdrop = document.getElementById('sheetBackdrop');
+  var contentEl = document.getElementById('content');
+  var foldAll = document.getElementById('foldAll');
+  var groups = Array.prototype.slice.call(contentEl.querySelectorAll('.cat-group'));
+  var cards = Array.prototype.slice.call(contentEl.querySelectorAll('.card'));
+  var catMap = {};
+  CATS.forEach(function(c){ catMap[c.id] = c; });
+
+  function hasToken(str, tok){
+    return (' ' + (str || '') + ' ').indexOf(' ' + tok + ' ') !== -1;
+  }
+  function langOk(card, lang){
+    var l = card.getAttribute('data-lang');
+    if (lang === 'ALL') return l === 'ALL';
+    return l === lang || l === 'ALL';
+  }
+  function subMatches(card, subDef){
+    if (!subDef || subDef.id === 'all') return true;
+    if (subDef.match) return hasToken(card.getAttribute('data-ch'), subDef.match);
+    return hasToken(card.getAttribute('data-sub'), subDef.id);
+  }
+  function catAvailable(catId, lang){
+    for (var i = 0; i < cards.length; i++){
+      if (cards[i].getAttribute('data-cat') === catId && langOk(cards[i], lang)) return true;
+    }
+    return false;
+  }
+  function currentSubDefs(){
+    return (curCat !== 'all' && SUBS[curCat]) ? SUBS[curCat] : null;
+  }
+  function currentSubDef(){
+    var defs = currentSubDefs();
+    if (!defs) return null;
+    for (var i = 0; i < defs.length; i++) if (defs[i].id === curSub) return defs[i];
+    return defs[0];
+  }
+  /* '🎁 무료 나눔 ♡' → ['🎁', '무료 나눔 ♡'] */
+  function splitTitle(t){
+    var s = (t || '').replace(/^\s+/, '');
+    var sp = s.indexOf(' ');
+    if (sp > 0) return [s.slice(0, sp), s.slice(sp + 1).trim()];
+    return ['', s];
+  }
+  function setGroupOpen(g, open){
+    g.classList.toggle('collapsed', !open);
+    var head = g.querySelector('.folder-head');
+    if (head) head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open && openCard && g.contains(openCard)) closeSheet();
+  }
+  function updateFoldAll(){
+    if (!foldAll) return;
+    var visible = groups.filter(function(g){ return g.style.display !== 'none'; });
+    var allOpen = visible.length > 0 && visible.every(function(g){ return !g.classList.contains('collapsed'); });
+    var lab = FOLD_LABEL[curLang] || FOLD_LABEL.KO;
+    foldAll.textContent = allOpen ? lab.close : lab.open;
+    foldAll.setAttribute('data-mode', allOpen ? 'close' : 'open');
+  }
+
+  /* ── 1단 대분류 칩 ── */
+  function renderChips(){
+    topicsEl.innerHTML = '';
+    var allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'pill';
+    allBtn.textContent = '전체';
+    allBtn.setAttribute('aria-pressed', curCat === 'all' ? 'true' : 'false');
+    allBtn.addEventListener('click', function(){
+      curCat = 'all'; curSub = 'all';
+      openState = { free: true };   /* '전체'는 깔끔한 기본 상태(무료만 열림)로 되돌림 */
+      searchClosed = {};
+      renderChips(); renderSubs(); applyFilter();
+    });
+    topicsEl.appendChild(allBtn);
+    CATS.forEach(function(c){
+      if (!catAvailable(c.id, curLang)) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pill';
+      b.textContent = c.label;
+      b.setAttribute('aria-pressed', curCat === c.id ? 'true' : 'false');
+      b.addEventListener('click', function(){
+        curCat = c.id; curSub = 'all';
+        openState[c.id] = true;   /* 대분류 칩을 누르면 해당 폴더 자동 펼침 */
+        renderChips(); renderSubs(); applyFilter();
+      });
+      topicsEl.appendChild(b);
+    });
+  }
+
+  /* ── 2단 서브(시리즈) 칩 — 대분류를 눌렀을 때만 표시 ── */
+  function renderSubs(){
+    var defs = currentSubDefs();
+    subEl.innerHTML = '';
+    if (!defs){ subRow.hidden = true; return; }
+    subRow.hidden = false;
+    defs.forEach(function(s){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'subpill';
+      b.textContent = s.label;
+      b.setAttribute('aria-pressed', curSub === s.id ? 'true' : 'false');
+      b.addEventListener('click', function(){
+        curSub = s.id;
+        if (curCat !== 'all') openState[curCat] = true;
+        renderSubs(); applyFilter();
+      });
+      subEl.appendChild(b);
+    });
+  }
+
+  /* ── 필터 · 폴더 접기/펼치기 적용 ── */
+  function applyFilter(){
+    var q = curQuery.trim().toLowerCase();
+    var searching = q.length > 0;
+    document.body.classList.toggle('is-searching', searching);
+    if (searchNote) searchNote.hidden = !searching;
+
+    var subDef = currentSubDef();
+    var subActive = !!(curCat !== 'all' && subDef && subDef.id !== 'all');
+    var subCross = subActive && subDef.scope === 'all';
+    var total = 0;
+
+    groups.forEach(function(g){
+      var cat = g.getAttribute('data-cat');
+      var count = 0;
+      var gCards = g.querySelectorAll('.card');
+      for (var i = 0; i < gCards.length; i++){
+        var card = gCards[i];
+        var ok;
+        if (searching){
+          ok = (card.getAttribute('data-search') || '').indexOf(q) !== -1;
+        } else if (curCat === 'all'){
+          ok = langOk(card, curLang);
+        } else if (subCross){
+          ok = langOk(card, curLang) && subMatches(card, subDef);
+        } else {
+          ok = langOk(card, curLang) && card.getAttribute('data-cat') === curCat && (!subActive || subMatches(card, subDef));
+        }
+        if (ok){ card.classList.remove('hide'); count++; }
+        else card.classList.add('hide');
+      }
+      total += count;
+      g.style.display = count ? '' : 'none';
+
+      /* 폴더 헤더(아이콘 · 이름 · N개 배지 · 화살표) 갱신 */
+      var cur = (!searching && curCat !== 'all') ? catMap[curCat] : catMap[cat];
+      if (cur && cur.titles){
+        var parts = splitTitle(cur.titles[curLang] || cur.titles.ALL || cur.label);
+        var icoEl = g.querySelector('.folder-ico');
+        var nameEl = g.querySelector('.folder-name');
+        if (icoEl) icoEl.textContent = parts[0];
+        if (nameEl) nameEl.textContent = parts[1];
+      }
+      var cntEl = g.querySelector('.folder-count');
+      if (cntEl) cntEl.textContent = count + (COUNT_UNIT[curLang] || '개');
+
+      /* 열림 상태: 검색 중이면 매칭 폴더 자동 펼침(수동으로 접은 것 제외) */
+      var open = searching ? !searchClosed[cat] : !!openState[cat];
+      setGroupOpen(g, open);
+    });
+
+    emptyEl.style.display = total ? 'none' : '';
+    if (!total){
+      emptyEl.textContent = searching
+        ? '🔎 찾는 상품이 없어요. 다른 키워드로 검색해 보세요!'
+        : '이 탭에는 아직 상품이 없어요. 다른 언어 탭을 눌러 보세요!';
+    }
+    updateFoldAll();
+    if (openCard && openCard.classList.contains('hide')) closeSheet();
+  }
+
+  /* ── 폴더 헤더 클릭 → 열기/닫기 토글 ── */
+  groups.forEach(function(g){
+    var head = g.querySelector('.folder-head');
+    if (!head) return;
+    head.addEventListener('click', function(){
+      var cat = g.getAttribute('data-cat');
+      var searching = curQuery.trim().length > 0;
+      if (searching){
+        if (searchClosed[cat]) delete searchClosed[cat];
+        else searchClosed[cat] = true;
+      } else {
+        openState[cat] = !openState[cat];
+      }
+      applyFilter();
+    });
+  });
+
+  /* ── 모두 펼치기 / 모두 접기 (작은 토글 하나) ── */
+  if (foldAll) foldAll.addEventListener('click', function(){
+    /* data-mode: 지금 전부 열려 있으면 'close'(→누르면 전부 접기), 아니면 'open'(→전부 펼치기) */
+    var wantOpen = foldAll.getAttribute('data-mode') === 'open';
+    var searching = curQuery.trim().length > 0;
+    groups.forEach(function(g){
+      if (g.style.display === 'none') return;
+      var cat = g.getAttribute('data-cat');
+      if (searching){
+        if (wantOpen) delete searchClosed[cat];
+        else searchClosed[cat] = true;
+      } else {
+        openState[cat] = wantOpen;
+      }
+    });
+    applyFilter();
+  });
+
+  /* ── 언어 탭 ── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      curLang = t.getAttribute('data-lang');
+      tabs.forEach(function(x){ x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+      if (curCat !== 'all' && !catAvailable(curCat, curLang)) curCat = 'all';
+      curSub = 'all';
+      searchClosed = {};
+      closeSheet();
+      renderChips(); renderSubs(); applyFilter();
+    });
+  });
+
+  /* ── 검색 ── */
+  qEl.addEventListener('input', function(){
+    curQuery = qEl.value;
+    if (curQuery.trim()){
+      searchClosed = {};   /* 검색어를 입력하면 매칭 폴더 자동 펼침 */
+      closeSheet();
+    }
+    applyFilter();
+  });
+
+  /* ── 상세 시트 (아코디언 대신 바텀시트 모달 · 링크는 파일 안 정적 <a href>) ── */
+  function openSheet(card){
+    if (openCard && openCard !== card) closeSheet();
+    openCard = card;
+    card.classList.add('open');
+    var btn = card.querySelector('.card-btn');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('sheet-open');
+  }
+  function closeSheet(){
+    if (!openCard) return;
+    openCard.classList.remove('open');
+    var btn = openCard.querySelector('.card-btn');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    openCard = null;
+    document.body.classList.remove('sheet-open');
+  }
+
+  cards.forEach(function(card){
+    var btn = card.querySelector('.card-btn');
+    if (btn) btn.addEventListener('click', function(){ openSheet(card); });
+    var closeBtn = card.querySelector('.sheet-close');
+    if (closeBtn) closeBtn.addEventListener('click', function(){ closeSheet(); });
+  });
+  if (backdrop) backdrop.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' || e.key === 'Esc') closeSheet();
+  });
+
+  renderChips();
+  renderSubs();
+  applyFilter();
+})();
+
+/* 21-day rotating character motion (v1 그대로) */
+(function(){
+  try{
+    var kst = new Date(Date.now() + 9*3600*1000);
+    var dayIdx = Math.floor(kst.getTime() / 86400000) % 21;
+    document.querySelectorAll('.avatar, .todo-sticker').forEach(function(el){
+      el.classList.add('anim-' + dayIdx);
+    });
+  }catch(e){}
+})();
+
+</script>
+</body>
+</html>
