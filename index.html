@@ -846,6 +846,46 @@ body.sheet-open .sheet-backdrop{display:block;}
 .avatar[class*="anim-"], .todo-sticker[class*="anim-"] { animation: gifBreath var(--gif-dur,3.6s) ease-in-out infinite !important; }
 
 
+/* ── 🎄 1월 신년 세일 배너 (2027-01-01 ~ 01-31 · Gumroad Only · 2/1 원복) ── */
+.sale-banner{
+  position:relative;
+  margin:11px 0 0;
+  padding:14px 12px 11px;
+  border-radius:20px;
+  border:1.5px solid #EBC6D1;
+  background:linear-gradient(160deg,#FFF8FA 0%,#FCEFF3 48%,#F6F1FC 100%);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+  min-width:0;
+}
+.sale-banner::before{
+  content:"";position:absolute;top:0;left:14px;right:14px;height:5px;
+  background:radial-gradient(circle at 5px 0,#D98CA0 3px,transparent 3.4px) 0 0/10px 5px repeat-x;
+  opacity:.55;pointer-events:none;
+}
+@media (prefers-color-scheme:dark){
+  .sale-banner{background:linear-gradient(160deg,#3B2638 0%,#33283F 50%,#2C2945 100%);border-color:#5E3C50;}
+}
+.sale-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;}
+.sale-title{margin:0;font-family:var(--title);font-weight:400;font-size:15px;line-height:1.2;color:var(--rose-ink);}
+@media (prefers-color-scheme:dark){.sale-title{color:#FFD7E3;}}
+.sale-only{font-family:var(--pixel);font-size:9px;line-height:1.3;padding:3px 7px;border-radius:999px;background:#B4536F;color:#FFFFFF;white-space:nowrap;}
+.sale-date{margin-left:auto;font-family:var(--pixel);font-size:9.5px;line-height:1.3;color:var(--ink-2);white-space:nowrap;}
+.sale-list{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;}
+.sale-item{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.62);border:1px solid rgba(235,198,209,.65);min-width:0;}
+@media (prefers-color-scheme:dark){.sale-item{background:rgba(255,255,255,.06);border-color:#4C3A55;}}
+.sale-item-main{padding:0;border-color:#D98CA0;background:linear-gradient(135deg,#FDE7EC 0%,#FBEFF3 100%);}
+@media (prefers-color-scheme:dark){.sale-item-main{background:linear-gradient(135deg,#4B2C3F 0%,#3D2A44 100%);border-color:#B4536F;}}
+.sale-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;width:100%;min-height:44px;padding:7px 8px;text-decoration:none;color:inherit;border-radius:12px;}
+.sale-row:active{transform:translateY(1px);}
+.sale-code{font-family:var(--pixel);font-size:10px;line-height:1.25;letter-spacing:.2px;padding:4px 8px;border-radius:999px;background:#FFFFFF;color:var(--rose-ink);border:1px solid #F0C0CA;white-space:nowrap;flex:0 0 auto;}
+@media (prefers-color-scheme:dark){.sale-code{background:#2A2135;color:#FFD7E3;border-color:#7A4E63;}}
+.sale-desc{flex:1 1 150px;min-width:0;font-size:11.5px;line-height:1.4;color:var(--ink);word-break:keep-all;}
+.sale-desc b{font-weight:700;color:var(--rose-ink);}
+@media (prefers-color-scheme:dark){.sale-desc b{color:#FFC6D6;}}
+.sale-go{display:inline-block;margin-left:2px;font-family:var(--pixel);font-size:8.5px;line-height:1.3;padding:2px 5px;border-radius:999px;background:#B4536F;color:#FFFFFF;white-space:nowrap;}
+.sale-note{margin:9px 1px 0;font-size:10.5px;line-height:1.5;color:var(--ink-2);word-break:keep-all;}
+
 </style>
 </head>
 <body>
@@ -871,6 +911,37 @@ body.sheet-open .sheet-backdrop{display:block;}
       </div>
     </div>
   </header>
+
+
+  <!-- 🎄 1월 신년 세일 배너 (2027-01-01 ~ 01-31 · Gumroad Only) — 2/1 원복 시 이 블록과 ?offer_code= 만 제거 -->
+  <section class="sale-banner" id="jan-sale" aria-labelledby="saleTitle">
+    <div class="sale-head">
+      <h2 class="sale-title" id="saleTitle">🎄 1월 신년 세일</h2>
+      <span class="sale-only">Gumroad Only</span>
+      <span class="sale-date">2027.01.01 – 01.31</span>
+    </div>
+    <ul class="sale-list">
+      <li class="sale-item sale-item-main">
+        <a class="sale-row" href="https://kindaless.gumroad.com/l/hansik99-en?offer_code=RIBBON50" target="_blank" rel="noopener">
+          <span class="sale-code">RIBBON50</span>
+          <span class="sale-desc"><b>50% OFF</b> · 전 제품 (입문팩 제외) · 선착순 10명 <span class="sale-go">자동 적용 ↗</span></span>
+        </a>
+      </li>
+      <li class="sale-item">
+        <span class="sale-code">RIBBON300</span>
+        <span class="sale-desc"><b>30% OFF</b> · 레시피북 12종 · 선착순 50명</span>
+      </li>
+      <li class="sale-item">
+        <span class="sale-code">RIBBON202720</span>
+        <span class="sale-desc"><b>20% OFF</b> · 간호 의학용어 단어집 JP · 선착순 50명</span>
+      </li>
+      <li class="sale-item">
+        <span class="sale-code">RIBBBON555</span>
+        <span class="sale-desc"><b>5% OFF</b> · 색칠공부·액티비티북·엽서북 7종 · 선착순 50명</span>
+      </li>
+    </ul>
+    <p class="sale-note">♡ 검로드 체크아웃에서 할인코드를 입력해 주세요 · RIBBON50은 전 제품 공용이라 대표 상품 링크로 연결돼요 · 아래 상품 카드의 Gumroad 버튼에는 해당 코드가 자동 적용돼요!</p>
+  </section>
 
   <div class="search-wrap">
     <input id="q" class="search-box" type="search" placeholder="🔍 상품명 검색 (예: 한식, 플래너, 의학용어, 무료)">
@@ -1111,7 +1182,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇺🇸 English</span><span class="stag">🍳 레시피북</span></div>
     <h3 class="sheet-title">Korean Home Cooking 99</h3>
     <p class="sheet-sub">99 illustrated Korean home recipes</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/hansik99-en">Gumroad ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/hansik99-en?offer_code=RIBBON300">Gumroad ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="EN" data-cat="recipe" data-sub="country" data-ch="gumroad" data-search="the little kitchen — japanese 99 (en) 99 illustrated japanese home recipes japanese home cooking 99 99 illustrated japanese home recipes 🍳 레시피북 english">
@@ -1125,7 +1196,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇺🇸 English</span><span class="stag">🍳 레시피북</span></div>
     <h3 class="sheet-title">Japanese Home Cooking 99</h3>
     <p class="sheet-sub">99 illustrated Japanese home recipes</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/the-little-kitchen-en">Gumroad ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/the-little-kitchen-en?offer_code=RIBBON300">Gumroad ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="EN" data-cat="recipe" data-sub="dessert" data-ch="gumroad" data-search="wagashi &amp; kissaten 99 (en) 99 kyoto wagashi &amp; showa kissaten sweets wagashi &amp; kissaten 99 99 kyoto wagashi &amp; showa kissaten sweets 🍳 레시피북 english">
@@ -1139,7 +1210,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇺🇸 English</span><span class="stag">🍳 레시피북</span></div>
     <h3 class="sheet-title">Wagashi &amp; Kissaten 99</h3>
     <p class="sheet-sub">99 Kyoto wagashi &amp; Showa kissaten sweets</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/wagashi99-en">Gumroad ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/wagashi99-en?offer_code=RIBBON300">Gumroad ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="EN" data-cat="recipe" data-sub="country" data-ch="gumroad" data-search="french home cooking 99 (en) 99 french home recipes with watercolor art french home cooking 99 99 french home recipes with watercolor art 🍳 레시피북 english">
@@ -1153,7 +1224,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇺🇸 English</span><span class="stag">🍳 레시피북</span></div>
     <h3 class="sheet-title">French Home Cooking 99</h3>
     <p class="sheet-sub">99 French home recipes with watercolor art</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/french99-en">Gumroad ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/french99-en?offer_code=RIBBON300">Gumroad ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="EN" data-cat="recipe" data-sub="dessert" data-ch="gumroad" data-search="little treats — 80 dessert cards (en) 80 printable dessert recipe cards pdf little treats 80 80 printable dessert recipe cards pdf 🍳 레시피북 english 80 cards">
@@ -1167,7 +1238,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$5.49</span><span class="stag">🇺🇸 English</span><span class="stag">🍳 레시피북</span><span class="stag">80 cards</span></div>
     <h3 class="sheet-title">Little Treats 80</h3>
     <p class="sheet-sub">80 printable dessert recipe cards PDF</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/yguvw">Gumroad ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/yguvw?offer_code=RIBBON300">Gumroad ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="EN" data-cat="recipe" data-sub="dessert" data-ch="gumroad" data-search="99 cakes [en] a little book of baking 99 cakes one spread each watercolour recipe book 99 illustrated cake recipes watercolor cookbook 🍳 레시피북 english 218p 218 pages">
@@ -1181,7 +1252,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇺🇸 English</span><span class="stag">🍳 레시피북</span><span class="stag">218p</span></div>
     <h3 class="sheet-title">99 CAKES [EN]</h3>
     <p class="sheet-sub">A little book of baking · 99 cakes, one spread each · 218-page A5 PDF</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/99-cakes-en">Gumroad ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/99-cakes-en?offer_code=RIBBON300">Gumroad ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="JP" data-cat="recipe" data-sub="country" data-ch="gumroad" data-search="韓国料理 99 (日本語版) 99種の韓国家庭料理イラストレシピブック 韓国の家庭料理 99 99種の韓国家庭料理イラストレシピブック 🍳 레시피북 日本語">
@@ -1195,7 +1266,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇯🇵 日本語</span><span class="stag">🍳 레시피북</span></div>
     <h3 class="sheet-title">韓国の家庭料理 99</h3>
     <p class="sheet-sub">99種の韓国家庭料理イラストレシピブック</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/hansik99-jp">Gumroad ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/hansik99-jp?offer_code=RIBBON300">Gumroad ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="JP" data-cat="recipe" data-sub="country" data-ch="gumroad" data-search="the little kitchen — 日本家庭料理 99 99種の和食おうちごはんレシピ (日本語版) 日本の家庭料理 99 99種の和食おうちごはんレシピ 🍳 레시피북 日本語">
@@ -1209,7 +1280,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇯🇵 日本語</span><span class="stag">🍳 레시피북</span></div>
     <h3 class="sheet-title">日本の家庭料理 99</h3>
     <p class="sheet-sub">99種の和食おうちごはんレシピ</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/the-little-kitchen-ja">Gumroad ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/the-little-kitchen-ja?offer_code=RIBBON300">Gumroad ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="JP" data-cat="recipe" data-sub="dessert" data-ch="gumroad" data-search="和菓子と喫茶の甘味 99 (日本語版) 京都の和菓子と昭和の喫茶スイーツ99種 和菓子と喫茶 99 京都の和菓子と昭和の喫茶スイーツ99種 🍳 레시피북 日本語">
@@ -1223,7 +1294,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇯🇵 日本語</span><span class="stag">🍳 레시피북</span></div>
     <h3 class="sheet-title">和菓子と喫茶 99</h3>
     <p class="sheet-sub">京都の和菓子と昭和の喫茶スイーツ99種</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/wagashi99-jp">Gumroad ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/wagashi99-jp?offer_code=RIBBON300">Gumroad ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="JP" data-cat="recipe" data-sub="country" data-ch="gumroad" data-search="フランスの家庭料理 99 (日本語版) 99種のフランス家庭料理レシピブック フランスの家庭料理 99 99種のフランス家庭料理レシピブック 🍳 레시피북 日本語">
@@ -1237,7 +1308,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇯🇵 日本語</span><span class="stag">🍳 레시피북</span></div>
     <h3 class="sheet-title">フランスの家庭料理 99</h3>
     <p class="sheet-sub">99種のフランス家庭料理レシピブック</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/french99-jp">Gumroad ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/french99-jp?offer_code=RIBBON300">Gumroad ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="JP" data-cat="recipe" data-sub="dessert" data-ch="gumroad" data-search="小さなデザートレシピカード80種 切って使える80枚のデザートレシピカード 小さなデザート 80 切って使える80枚のデザートレシピカード 🍳 레시피북 日本語 80枚">
@@ -1251,7 +1322,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$5.49</span><span class="stag">🇯🇵 日本語</span><span class="stag">🍳 레시피북</span><span class="stag">80枚</span></div>
     <h3 class="sheet-title">小さなデザート 80</h3>
     <p class="sheet-sub">切って使える80枚のデザートレシピカード</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/dessert80-japanese">Gumroad ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/dessert80-japanese?offer_code=RIBBON300">Gumroad ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="JP" data-cat="recipe" data-sub="dessert" data-ch="gumroad" data-search="99 cakes [jp] おうちで焼く、99品のケーキレシピブック 99品のケーキレシピ 日本語版 ケーキ レシピブック お菓子 🍳 레시피북 日本語 218p 218ページ">
@@ -1265,7 +1336,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$5.99</span><span class="stag">🇯🇵 日本語</span><span class="stag">🍳 레시피북</span><span class="stag">218p</span></div>
     <h3 class="sheet-title">99 CAKES [JP]</h3>
     <p class="sheet-sub">おうちで焼く、99品のケーキレシピブック · 全218ページ A5 PDF</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/99-cakes-jp">Gumroad ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/99-cakes-jp?offer_code=RIBBON300">Gumroad ↗</a></div>
   </div>
 </article>
       </div></div>
@@ -1573,7 +1644,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$4.49 / $18.99</span><span class="stag">🇯🇵 日本語</span><span class="stag">🏥 의학·간호</span><span class="stag">134p</span></div>
     <h3 class="sheet-title">看護 医学用語＆略語 単語帳</h3>
     <p class="sheet-sub">869語＋切り取りポケットカード47枚 (134p) · 디지털 PDF ($4.49) · 아마존 종이책 ($18.99) · Kindle eBook ($4.49 / ¥727)</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/medical-vocab-jp">Gumroad ↗</a><a class="link-btn amazon" href="https://www.amazon.com/dp/B0HXYFRSVQ">Amazon 종이책 US ↗</a><a class="link-btn amazon" href="https://www.amazon.co.jp/dp/B0HXYFRSVQ">Amazon 종이책 JP ↗</a><a class="link-btn amazon" href="https://www.amazon.com/dp/B0HXYQB3YN">Kindle eBook US ↗</a><a class="link-btn amazon" href="https://www.amazon.co.jp/dp/B0HXYQB3YN">Kindle eBook JP ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/medical-vocab-jp?offer_code=RIBBON202720">Gumroad ↗</a><a class="link-btn amazon" href="https://www.amazon.com/dp/B0HXYFRSVQ">Amazon 종이책 US ↗</a><a class="link-btn amazon" href="https://www.amazon.co.jp/dp/B0HXYFRSVQ">Amazon 종이책 JP ↗</a><a class="link-btn amazon" href="https://www.amazon.com/dp/B0HXYQB3YN">Kindle eBook US ↗</a><a class="link-btn amazon" href="https://www.amazon.co.jp/dp/B0HXYQB3YN">Kindle eBook JP ↗</a></div>
   </div>
 </article>
       </div></div>
@@ -1594,7 +1665,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$2.99 / $9.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span></div>
     <h3 class="sheet-title">Soft Lace 색칠공부 Vol.1</h3>
     <p class="sheet-sub">디지털 PDF ($2.99) · 아마존 종이책 ($9.99)</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-zero-energy">Gumroad PDF ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24002771">Postype 3,000P ↗</a><a class="link-btn amazon" href="https://www.amazon.com/dp/B0HWXKMV66">Amazon 종이책 ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36178/">Webudding 3,000원 ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-zero-energy?offer_code=RIBBBON555">Gumroad PDF ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24002771">Postype 3,000P ↗</a><a class="link-btn amazon" href="https://www.amazon.com/dp/B0HWXKMV66">Amazon 종이책 ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36178/">Webudding 3,000원 ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="ALL" data-cat="coloring" data-sub="softlace" data-ch="gumroad postype webudding" data-search="midnight snacks, soft pajamas — vol.2 포근한 야식 &amp; 파자마 무드 색칠공부 soft lace 색칠공부 vol.2 포근한 야식 &amp; 파자마 무드 색칠공부 🎨 색칠공부·오라클 언어무관 soft lace coloring book vol.2">
@@ -1608,7 +1679,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span></div>
     <h3 class="sheet-title">Soft Lace 색칠공부 Vol.2</h3>
     <p class="sheet-sub">포근한 야식 &amp; 파자마 무드 색칠공부</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/midnight-snacks-soft-pajamas">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24002872">Postype 3,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36179/">Webudding 3,000원 ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/midnight-snacks-soft-pajamas?offer_code=RIBBBON555">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24002872">Postype 3,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36179/">Webudding 3,000원 ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="ALL" data-cat="coloring" data-sub="softlace" data-ch="gumroad postype webudding" data-search="romantic daydream (b-1) 코케트·레이스 감성 색칠공부 romantic daydream 코케트·레이스 감성 색칠공부 🎨 색칠공부·오라클 언어무관 romantic daydream coloring book">
@@ -1622,7 +1693,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span></div>
     <h3 class="sheet-title">Romantic Daydream</h3>
     <p class="sheet-sub">코케트·레이스 감성 색칠공부</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/romantic-daydream">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24002941">Postype 3,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36231/">Webudding 3,000원 ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/romantic-daydream?offer_code=RIBBBON555">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24002941">Postype 3,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36231/">Webudding 3,000원 ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="ALL" data-cat="coloring" data-sub="softlace" data-ch="gumroad postype webudding" data-search="late night, soft lace (b-2) 밤 감성 레이스 &amp; 디저트 색칠공부 late night, soft lace 밤 감성 레이스 &amp; 디저트 색칠공부 🎨 색칠공부·오라클 언어무관 late night, soft lace coloring book">
@@ -1636,7 +1707,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span></div>
     <h3 class="sheet-title">Late Night, Soft Lace</h3>
     <p class="sheet-sub">밤 감성 레이스 &amp; 디저트 색칠공부</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/late-night-soft-lace">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24003009">Postype 3,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36232/">Webudding 3,000원 ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/late-night-soft-lace?offer_code=RIBBBON555">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24003009">Postype 3,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36232/">Webudding 3,000원 ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="ALL" data-cat="coloring" data-sub="extra" data-ch="gumroad postype amazon webudding" data-search="soft lace, zero energy — activity book 95p 디지털 pdf ($4.99) · 아마존 종이책 ($9.99) soft lace 액티비티북 색칠·미로·퍼즐이 담긴 95쪽 액티비티북 soft lace 액티비티북 색칠·미로·퍼즐이 담긴 95쪽 액티비티북 아마존 종이책 🎨 색칠공부·오라클 언어무관 95p soft lace activity book">
@@ -1650,7 +1721,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$4.99 / $9.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span><span class="stag">95p</span></div>
     <h3 class="sheet-title">Soft Lace 액티비티북</h3>
     <p class="sheet-sub">디지털 PDF ($4.99) · 아마존 종이책 ($9.99) — 색칠·미로·퍼즐이 담긴 95쪽 액티비티북</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-activity-book">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24003091">Postype 5,000P ↗</a><a class="link-btn amazon" href="https://www.amazon.com/dp/B0HXYFLW3Q">Amazon 종이책 US ↗</a><a class="link-btn amazon" href="https://www.amazon.co.jp/dp/B0HXYFLW3Q">Amazon 종이책 JP ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36182/">Webudding 5,000원 ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-activity-book?offer_code=RIBBBON555">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24003091">Postype 5,000P ↗</a><a class="link-btn amazon" href="https://www.amazon.com/dp/B0HXYFLW3Q">Amazon 종이책 US ↗</a><a class="link-btn amazon" href="https://www.amazon.co.jp/dp/B0HXYFLW3Q">Amazon 종이책 JP ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36182/">Webudding 5,000원 ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="ALL" data-cat="coloring" data-sub="extra" data-ch="gumroad postype webudding" data-search="soft lace — postcard book 30 오려서 보내는 30장 색칠 엽서북 soft lace 엽서북 오려서 보내는 30장 색칠 엽서북 🎨 색칠공부·오라클 언어무관 30장 soft lace postcard book">
@@ -1664,7 +1735,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span><span class="stag">30장</span></div>
     <h3 class="sheet-title">Soft Lace 엽서북</h3>
     <p class="sheet-sub">오려서 보내는 30장 색칠 엽서북</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-postcard-book">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24003171">Postype 3,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36184/">Webudding 3,000원 ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-postcard-book?offer_code=RIBBBON555">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24003171">Postype 3,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36184/">Webudding 3,000원 ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="ALL" data-cat="coloring" data-sub="extra" data-ch="gumroad webudding" data-search="bori's christmas postcards 12 christmas postcard fronts + write-on back · 106×154mm bori's christmas postcards 보리 크리스마스 엽서 12종 앞면 + 뒷면 🎨 색칠공부·오라클 언어무관 엽서 13p">
@@ -1692,7 +1763,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">$7.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span></div>
     <h3 class="sheet-title">Soft Lace 빈티지 세트</h3>
     <p class="sheet-sub">인기 색칠공부·빈티지 컬렉션 묶음팩</p>
-    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-vintage-complete-set">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24009009">Postype 9,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36348/">Webudding 9,000원 ↗</a></div>
+    <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-vintage-complete-set?offer_code=RIBBBON555">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24009009">Postype 9,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36348/">Webudding 9,000원 ↗</a></div>
   </div>
 </article>
       </div></div>
