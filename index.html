@@ -465,7 +465,7 @@ body.is-searching #topics,body.is-searching .sub-pills{opacity:.5;}
   position:absolute;
   left:8px; right:8px; bottom:-11px; height:12px;
   pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2012%22%20shape-rendering%3D%22crispEdges%22%3E%0A%3Cpath%20d%3D%22M0%200h24v4h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2v2h-2v2h-4v-2h-2v-2h-2z%22%20fill%3D%22%238FB5DC%22/%3E%0A%3Cpath%20d%3D%22M0%200h24v3h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2v2h-2v2h-4v-2h-2v-2h-2z%22%20fill%3D%22%23FFFFFF%22/%3E%0A%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23DDF0FF%22/%3E%0A%3Crect%20x%3D%2216%22%20y%3D%223%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23DDF0FF%22/%3E%0A%3C/svg%3E") 0 0/24px 12px repeat-x;
+  background:none;
 }
 
 /* ── 2열 표지 그리드 ── */
@@ -791,7 +791,7 @@ body.sheet-open .sheet-backdrop{display:block;}
 }
 .masthead::after{
   content:""; position:absolute; left:8px; right:8px; bottom:-11px; height:12px; pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2012%22%20shape-rendering%3D%22crispEdges%22%3E%0A%3Cpath%20d%3D%22M0%200h24v4h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2v2h-2v2h-4v-2h-2v-2h-2z%22%20fill%3D%22%238FB5DC%22/%3E%0A%3Cpath%20d%3D%22M0%200h24v3h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2v2h-2v2h-4v-2h-2v-2h-2z%22%20fill%3D%22%23FFFFFF%22/%3E%0A%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23DDF0FF%22/%3E%0A%3Crect%20x%3D%2216%22%20y%3D%223%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23DDF0FF%22/%3E%0A%3C/svg%3E") 0 0/24px 12px repeat-x;
+  background:none;
 }
 
 /* ── 21-day rotating character motions (v1 그대로) ── */
@@ -887,15 +887,512 @@ body.sheet-open .sheet-backdrop{display:block;}
 .sale-note{margin:9px 1px 0;font-size:10.5px;line-height:1.5;color:var(--ink-2);word-break:keep-all;}
 
 </style>
+<style id="jan-theme-v5-A2">
+/* ═══════════════════════════════════════════════════════════════════════════
+   ribbonette shop · 2027-01 월간 테마 v5 — "보리랑 폭닥 프릴 레이스 · 볼드 스크립트" (색감 A2)
+   v4 틀(보리 프릴·레이스 액자, 리본, 웃는 별, 아일렛 밴드, 프릴 헴, 퀼트 배경,
+   Pacifico 타이틀, SUITE 폰트, 스티치 쿠션 박스, 모든 치수·레이아웃) 100% 유지 —
+   바뀐 것은 오직 색감(팔레트 + tex_A2/ 텍스처 톤)뿐.
+   팔레트: A안 베이스 그대로 + 더스티 세이지 그린 포인트 #8FA896 (진한 글자·배지 #476351) — 리본·별·활성탭/칩·세일 강조에만
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 웹폰트 (자체 호스팅, OFL) ── */
+@font-face{font-family:'Pacifico';font-style:normal;font-weight:400;font-display:swap;src:url('fonts_v4/Pacifico-Regular.woff2') format('woff2');}
+@font-face{font-family:'SUITE';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts_v4/SUITE-Variable.woff2') format('woff2');}
+
+:root{
+  --bg:#FCFAF6; --bg-2:#F6F1E9;
+  --card:#FFFFFF; --card-2:#FFFDF9;
+  --ink:#4A3F35; --ink-2:#786A5C; --ink-3:#756759;
+  --line:#ECE4D8; --line-2:#F5EFE6;
+  --title:'SUITE','Pretendard',sans-serif;
+  --sans:'SUITE','Pretendard',sans-serif;
+  --pixel:'Galmuri11','SUITE',sans-serif;
+  --hand:'Gaegu','SUITE',cursive;
+  --script:'Pacifico',cursive;
+  /* accent family — 활성 탭 · Postype · 플래너 폴더 */
+  --sky:#E7DBC8; --sky-soft:#F0E8DA; --sky-tint:#F9F5EE; --sky-ink:#4A3F35;
+  --peri:#EDE1CD;
+  /* neutral family — 무료 · Webudding */
+  --mint:#DED6C8; --mint-soft:#ECE6DB; --mint-tint:#F8F5EF; --mint-ink:#4A3F35;
+  /* alt neutral — 단어집 · 의학/배경 폴더 */
+  --lav:#DDD3C3; --lav-soft:#EBE3D6; --lav-tint:#F8F4ED; --lav-ink:#4A3F35;
+  /* strong accent — 활성 대분류 칩 · Amazon · 색칠공부 폴더 */
+  --butter:#DCC9AC; --butter-soft:#EFE3CF; --butter-tint:#FAF5EC; --butter-ink:#4A3722;
+  /* sale family — Gumroad · 레시피/스티커 · 세일 */
+  --rose:#E5D5BF; --rose-soft:#F1E6D6; --rose-tint:#FAF5EC; --rose-ink:#52402D;
+  /* deep accent — 워드마크 · 세일 코드 */
+  --plum:#6B5745; --plum-ink:#5E4B3A; --plum-soft:#EDE3D4; --plum-tint:#F8F3EA;
+  --berry:#476351; --berry-ink:#3F5948;
+
+  --on-accent:#243A2D;
+  --accent-orn:#8FA896;
+  --lace:#BFD2C3;
+  --hover:rgba(143,168,150,.14);
+  --focus:#6E8D7A;
+  --shadow:0 10px 24px -16px rgba(74,58,40,.30),0 2px 6px rgba(74,58,40,.06);
+  --shadow-sm:0 5px 14px -10px rgba(74,58,40,.22),0 1px 3px rgba(74,58,40,.04);
+
+  /* 쿠션·스티치 재료 토큰 */
+  --edge:#E3D8C8;
+  --stitch:rgba(122,144,129,.48);
+  --cush-top:#FFFEFB; --cush-bot:#F7F2E9;
+  --rim:#E7DCCB; --rim-deep:#D9CAB4;
+  --in-hi:rgba(255,255,255,.95);
+  --in-lo:rgba(122,98,66,.12);
+  --cup-shadow:0 5px 10px -7px rgba(90,70,45,.26);
+}
+.sec-head.sec-sky{--accent-orn:#8FA896;--lace:#BFD2C3;}
+.sec-head.sec-mint{--accent-orn:#8FA896;--lace:#BFD2C3;}
+.sec-head.sec-lav{--accent-orn:#8FA896;--lace:#BFD2C3;}
+.sec-head.sec-butter{--accent-orn:#8FA896;--lace:#BFD2C3;}
+.sec-head.sec-rose{--accent-orn:#8FA896;--lace:#BFD2C3;}
+
+/* ── 타이포: 뽀송 둥근 SUITE (크기 100% 유지) ── */
+body{font-weight:500;}
+.masthead .sub{font-family:var(--sans);font-weight:600;letter-spacing:-.1px;}
+.tab{font-weight:700;}
+.pill{font-weight:600;}
+.subpill{font-weight:600;}
+.fold-all{font-weight:700;}
+.folder-head .folder-name{font-weight:800;letter-spacing:-.2px;}
+.sec-head h2{font-weight:800;}
+.card-title{font-weight:700;letter-spacing:-.1px;}
+.sale-title{font-weight:800;letter-spacing:-.1px;}
+.sale-desc{font-weight:500;}
+.sale-desc b{font-weight:800;}
+.search-box{font-weight:600;}
+.sheet-title{font-weight:800;letter-spacing:-.2px;}
+.sheet-sub{font-weight:500;}
+.link-btn{font-weight:700;}
+.store-chip{font-weight:700;letter-spacing:-.1px;}
+.sheet-close{font-weight:600;}
+.club-link{font-weight:600;}
+
+/* ── 바탕: 클린 화이트 + 아주 연한 퀼트 패턴 ── */
+body{
+  color:var(--ink);
+  background-color:#FCFAF6;
+  background-image:url("tex_A2/bg_quilt.jpg");
+  background-size:300px auto;
+  background-position:center top;
+  background-repeat:repeat;
+  background-attachment:scroll;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── 마스트헤드: 쿠션 카드 + 위 레이스 밴드 + 아래 프릴 헴 ── */
+.masthead{
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 8px;
+  padding:26px 12px 16px;
+  border-radius:26px;
+  border:1.5px solid #EDE3D4 !important;
+  outline:none;
+  background-color:#FFFEFB;
+  background-image:
+    radial-gradient(rgba(216,198,170,.45) 1.2px, transparent 1.5px),
+    linear-gradient(180deg,#FFFEFB 0%,#FAF5EE 100%);
+  background-size:13px 13px,100% 100%;
+  box-shadow:0 12px 26px -18px rgba(74,58,40,.34),0 2px 5px rgba(74,58,40,.05) !important;
+  margin-bottom:40px !important;
+  position:relative !important;
+  overflow:visible !important;
+}
+.masthead::before{
+  content:""; position:absolute; top:9px; left:14px; right:14px; height:12px;
+  background:url("tex_A2/lace_band.webp") center top/auto 12px repeat-x;
+  pointer-events:none;
+}
+.masthead::after{
+  content:""; position:absolute; left:4px; right:4px; bottom:-28px; height:40px;
+  background:url("tex_A2/frill_hem.webp") center bottom/auto 40px repeat-x;
+  pointer-events:none;
+}
+.masthead-text{flex:1 1 0;min-width:0;}
+.masthead .sub{text-wrap:balance;word-break:keep-all;color:var(--ink-2);}
+.masthead .store-row{flex:1 1 100%; margin-top:4px; gap:7px;}
+.masthead-bow{
+  position:absolute; top:-9px; right:-4px; width:44px; height:37px;
+  background:url("tex_A2/deco_bow.webp") center/contain no-repeat;
+  transform:rotate(7deg);
+  filter:drop-shadow(0 2px 2px rgba(71,99,81,.26));
+  pointer-events:none; z-index:2;
+}
+
+/* ── 타이틀: 볼드 필기체 (Pacifico) + 딥 잉크 + 흰 아웃라인 ── */
+.masthead h1{
+  font-family:var(--script);
+  font-weight:400;
+  font-size:clamp(21px,6.4vw,28px);
+  line-height:1.32;
+  letter-spacing:.1px;
+  color:#4A3F35;
+  padding:0 2px 2px;
+  text-shadow:
+    2px 0 0 #FFFDF9, -2px 0 0 #FFFDF9, 0 2px 0 #FFFDF9, 0 -2px 0 #FFFDF9,
+    1.5px 1.5px 0 #FFFDF9, -1.5px 1.5px 0 #FFFDF9, 1.5px -1.5px 0 #FFFDF9, -1.5px -1.5px 0 #FFFDF9,
+    2.5px 2.5px 0 #C8D6CB,
+    0 4px 7px rgba(60,84,68,.20);
+  -webkit-text-stroke:.15px transparent;
+}
+
+/* ── 보리 프로필: 폭닥 프릴+리본 액자 (초상을 액자 개구부 정중앙에 고정) ── */
+.masthead .avatar{
+  position:relative;
+  width:94px; height:94px;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent url("tex_A2/frame_bori.webp") center/contain no-repeat !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+  display:block !important;
+  transform-origin:center center !important;
+  z-index:1;
+}
+/* frame_bori.webp(480×480) 실측: 개구부 중심 = (239.5, 239.5) → 49.9% / 49.9%, 크기 299×294 */
+.masthead .avatar img{
+  position:absolute;
+  left:49.9%; top:49.9%;
+  width:56%; height:56%;
+  transform:translate(-50%,-50%);
+  object-fit:cover;
+  object-position:center center;
+  display:block;
+  border-radius:5px;
+  box-shadow:0 0 0 1px rgba(122,92,62,.28), 0 2px 5px rgba(96,74,50,.20);
+}
+/* 액자 호흡은 중심 고정 스케일만 (기울기·이동 0) → 초상이 항상 정중앙에서 벗어나지 않음 */
+.masthead .avatar[class*="anim-"]{ --gif-rise:0px !important; --gif-tilt:0deg !important; }
+
+/* ── 스토어 칩: 쿠션 알약 (실선 + 점선 스티치 + 입체 하단 림 + 코너 미니 별) ── */
+.store-chip{
+  position:relative;
+  border:1.5px solid var(--edge);
+  background:linear-gradient(180deg,var(--cush-top) 0%,var(--cush-bot) 100%);
+  color:var(--ink);
+  outline:1px dashed var(--stitch);
+  outline-offset:-4.5px;
+  box-shadow:inset 0 1.5px 0 var(--in-hi), inset 0 -2px 0 var(--in-lo), 0 2px 0 var(--rim), var(--cup-shadow);
+}
+.store-chip:active{transform:translateY(2px); box-shadow:inset 0 1.5px 0 var(--in-hi), inset 0 -1px 0 var(--in-lo), 0 0 0 var(--rim), 0 2px 4px -2px rgba(90,70,45,.30);}
+.store-chip::after{
+  content:""; position:absolute; right:-4px; top:-5px; width:11px; height:11px;
+  background:url("tex_A2/deco_star.webp") center/contain no-repeat;
+  filter:drop-shadow(0 1px 1px rgba(71,99,81,.30));
+  pointer-events:none;
+}
+
+/* ── 1월 신년 세일: 레이스 쿠폰 카드 (위 레이스 밴드 · 아래 프릴 + 리본) ── */
+.sale-banner{
+  margin:0 0 38px;
+  padding:26px 12px 16px;
+  border:1.5px solid #EAE0D1;
+  border-radius:24px;
+  background-color:#FFFEFB;
+  background-image:
+    radial-gradient(rgba(216,198,170,.36) 1.2px, transparent 1.5px),
+    linear-gradient(180deg,#FFFEFB 0%,#FAF5EE 100%);
+  background-size:13px 13px,100% 100%;
+  box-shadow:inset 0 1.5px 0 var(--in-hi), var(--shadow-sm);
+  overflow:visible;
+}
+.sale-banner::before{
+  content:""; position:absolute; top:9px; left:15px; right:15px; height:12px;
+  background:url("tex_A2/lace_band.webp") center top/auto 12px repeat-x;
+  pointer-events:none;
+}
+.sale-banner::after{
+  content:""; position:absolute; left:4px; right:4px; bottom:-28px; height:40px;
+  background:url("tex_A2/frill_hem.webp") center bottom/auto 40px repeat-x;
+  pointer-events:none;
+}
+.sale-head{gap:4px 6px;}
+.sale-title{color:var(--berry-ink);}
+.sale-star{
+  display:inline-block; width:18px; height:18px; margin:-4px 3px -4px 0;
+  background:url("tex_A2/deco_star.webp") center/contain no-repeat;
+  vertical-align:-2px;
+}
+.sale-only{
+  background:linear-gradient(180deg,#527560 0%,#42614E 100%); color:#F8FCF9;
+  border:1px solid #3A5544;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 1.5px 0 #314A3A;
+}
+.sale-date{color:var(--ink-2);}
+.sale-list{gap:7px;}
+.sale-item{
+  background:rgba(255,254,250,.90);
+  border:1.5px solid #E6DBCA;
+  border-radius:15px;
+  outline:1px dashed var(--stitch);
+  outline-offset:-4.5px;
+  box-shadow:inset 0 1px 0 var(--in-hi), 0 2px 0 #F2EBDF, 0 4px 8px -6px rgba(120,94,60,.22);
+}
+.sale-item-main{
+  padding:0;
+  border:1.5px solid #A9C1B0;
+  background:linear-gradient(135deg,#F5FAF5 0%,#E4EFE6 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8), 0 2px 0 #C6D9CB, 0 5px 10px -6px rgba(71,99,81,.22);
+}
+.sale-row{border-radius:13px;}
+.sale-code{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F7F1E8 100%);
+  color:var(--plum-ink);
+  border:1.5px solid #A6BFAD;
+  outline:1px dashed rgba(92,120,101,.58);
+  outline-offset:-4px;
+  box-shadow:inset 0 1px 0 var(--in-hi), 0 2px 0 var(--rim), 0 3px 5px -3px rgba(71,99,81,.18);
+}
+.sale-desc{color:var(--ink);}
+.sale-desc b{color:var(--berry);}
+.sale-go{
+  background:linear-gradient(180deg,#4E7059 0%,#3E5C4A 100%);
+  color:#F8FCF9;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 1.5px 0 #334B3C;
+}
+.sale-note{color:var(--ink-2);}
+.sale-bow{
+  position:absolute; right:14px; bottom:-15px; width:40px; height:33px;
+  background:url("tex_A2/deco_bow.webp") center/contain no-repeat;
+  transform:rotate(-8deg);
+  filter:drop-shadow(0 2px 2px rgba(71,99,81,.26));
+  pointer-events:none; z-index:2;
+}
+
+/* ── 검색창: 쿠션 알약 ── */
+.search-box{
+  border:1.5px solid var(--edge);
+  background:linear-gradient(180deg,#FFFEFB 0%,#F9F4EC 100%);
+  box-shadow:inset 0 2px 4px var(--in-lo), inset 0 -1.5px 0 var(--in-hi), 0 2px 0 var(--rim), var(--cup-shadow);
+  outline:1px dashed var(--stitch);
+  outline-offset:-5px;
+}
+.search-box::placeholder{color:var(--ink-3);}
+.search-box:focus{border-color:#6E8D7A; outline-color:rgba(110,141,122,.8);}
+.search-wrap::after{
+  content:""; position:absolute; right:9px; top:-10px; width:24px; height:20px;
+  background:url("tex_A2/deco_bow.webp") center/contain no-repeat;
+  transform:rotate(9deg);
+  filter:drop-shadow(0 1px 1px rgba(71,99,81,.26));
+  pointer-events:none;
+}
+
+/* ── 언어 탭: 쿠션 트랙 + 활성 탭 ── */
+.tabs{
+  border:1.5px solid var(--edge);
+  background:linear-gradient(180deg,#FFFEFB 0%,#F8F3EB 100%);
+  box-shadow:inset 0 2px 4px var(--in-lo), inset 0 -1.5px 0 var(--in-hi), 0 2px 0 var(--rim), var(--cup-shadow);
+}
+.tab{color:var(--ink-2);}
+.tab[aria-selected="true"]{
+  background:linear-gradient(180deg,#E0EBE2 0%,#C4D6C8 100%);
+  color:#2F4637;
+  outline:1px dashed rgba(71,99,81,.45);
+  outline-offset:-4.5px;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.82), inset 0 -2px 0 rgba(80,115,92,.22), 0 2px 0 #9DB6A4, 0 4px 8px -5px rgba(71,99,81,.28);
+}
+.sub-row{background:var(--sky-tint); border:1.5px solid #EDE3D4; box-shadow:inset 0 1px 0 var(--in-hi), 0 1.5px 0 var(--rim);}
+.fold-all{color:var(--ink-2);}
+.search-note{color:var(--ink-3);}
+.club-link{color:var(--ink-2); border-bottom-color:var(--line);}
+
+/* ── 대분류·서브 칩: 쿠션 알약 + 점선 스티치 + 입체 림 ── */
+.pill{
+  border:1.5px solid #E3D8C7;
+  background:linear-gradient(180deg,var(--cush-top) 0%,var(--cush-bot) 100%);
+  color:var(--ink-2);
+  outline:1px dashed var(--stitch);
+  outline-offset:-4.5px;
+  box-shadow:inset 0 1.5px 0 var(--in-hi), inset 0 -2px 0 var(--in-lo), 0 2px 0 var(--rim), var(--cup-shadow);
+}
+.pill:active{transform:translateY(2px);}
+.pill.active,.pill[aria-pressed="true"]{
+  background:linear-gradient(180deg,#DDE9DF 0%,#BBCFC1 100%);
+  color:#2F4637;
+  border-color:#A0B9A7;
+  outline-color:rgba(71,99,81,.45);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.80), inset 0 -2px 0 rgba(80,115,92,.20), 0 2px 0 #97B09E, 0 4px 8px -5px rgba(71,99,81,.28);
+}
+.subpill{
+  border:1.5px solid #E8DCCA;
+  background:linear-gradient(180deg,var(--cush-top) 0%,var(--cush-bot) 100%);
+  color:var(--ink-2);
+  box-shadow:inset 0 1px 0 var(--in-hi), 0 1.5px 0 var(--rim), 0 3px 6px -5px rgba(120,94,60,.22);
+}
+.subpill[aria-pressed="true"]{
+  background:linear-gradient(180deg,#E0EBE2 0%,#C4D6C8 100%);
+  color:#2F4637;
+  border-color:#A9C0AF;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.82), 0 2px 0 #9DB6A4, 0 4px 8px -5px rgba(71,99,81,.28);
+}
+.subpill:active{transform:translateY(1px);}
+
+/* ── 폴더 헤더: 쿠션 바 + 점선 스티치 + 하단 림 ── */
+.folder-head{
+  border:1.5px solid var(--edge);
+  outline:1px dashed var(--stitch);
+  outline-offset:-5px;
+  box-shadow:inset 0 1.5px 0 var(--in-hi), inset 0 -2px 0 var(--in-lo), 0 2.5px 0 var(--rim), 0 6px 10px -8px rgba(120,94,60,.30);
+}
+.folder-head:active{transform:translateY(2px); box-shadow:inset 0 1.5px 0 var(--in-hi), 0 0 0 var(--rim), 0 2px 4px -3px rgba(120,94,60,.26);}
+.folder-count{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8F3EB 100%);
+  border:1.5px solid #E3D8C7;
+  color:var(--ink-2);
+  box-shadow:inset 0 1px 0 #FFF, 0 1.5px 0 #EADFCF;
+}
+.cat-group{margin-bottom:26px;}
+
+/* ── 패널(폴더 본문): 카드 + 점선 아웃라인 + 아래 프릴 헴 + 코너 미니 리본 ── */
+.panel{
+  /* NOTE: no backdrop-filter — it would become the containing block for the fixed .card-detail sheet */
+  background:rgba(255,253,249,.96);
+  border:1.5px solid #E6DBCB;
+  outline:1px dashed rgba(160,138,110,.50);
+  outline-offset:-5px;
+  border-radius:20px;
+  box-shadow:inset 0 1.5px 0 var(--in-hi), 0 2.5px 0 var(--rim), var(--shadow-sm);
+}
+.panel::before{
+  content:""; position:absolute; right:10px; top:-10px; width:25px; height:21px;
+  background:url("tex_A2/deco_bow.webp") center/contain no-repeat;
+  transform:rotate(8deg);
+  filter:drop-shadow(0 1px 1px rgba(71,99,81,.26));
+  pointer-events:none; z-index:2;
+}
+.panel::after{
+  content:""; position:absolute; left:8px; right:8px; bottom:-17px; height:26px;
+  background:url("tex_A2/frill_hem.webp") center bottom/auto 26px repeat-x;
+  pointer-events:none;
+}
+
+/* ── 카드: 더블 프레임 + 쿠션 림 ── */
+.card{
+  background:linear-gradient(180deg,#FFFEFB 0%,#FBF6EF 100%);
+  border:1.5px solid #E9DFD0;
+  box-shadow:inset 0 1px 0 var(--in-hi), 0 2px 0 #F1E9DC, 0 5px 9px -6px rgba(90,70,45,.20);
+}
+.card-thumb{background:linear-gradient(160deg,#F5EEE3,#FAF5ED); box-shadow:inset 0 -1px 0 #EFE5D6;}
+.card-flag{
+  background:rgba(255,253,249,.95); border:1px solid var(--edge); color:var(--plum-ink);
+  box-shadow:inset 0 1px 0 var(--in-hi), 0 1.5px 0 var(--rim), 0 2px 4px rgba(90,70,45,.14);
+}
+.price-tag{border-color:var(--edge); box-shadow:inset 0 1px 0 var(--in-hi), 0 1.5px 0 var(--rim);}
+.card-btn:active,.card-btn[aria-expanded="true"]{background:var(--hover);}
+.ch{border-radius:7px; box-shadow:inset 0 1px 0 var(--in-hi), 0 1px 0 rgba(160,136,106,.22);}
+
+/* ── 상세 시트 ── */
+.sheet-backdrop{background:rgba(56,44,32,.36);}
+.card-detail{
+  border:2px solid #D9CBB7;
+  outline:1.5px dashed rgba(160,138,110,.55);
+  outline-offset:-6px;
+  background-color:#FFFCF7;
+  box-shadow:0 -10px 34px -10px rgba(60,46,32,.28),0 18px 44px -14px rgba(60,46,32,.34);
+}
+.sheet-close{background:linear-gradient(180deg,#FFFFFF,#F8F3EB); border:1.5px solid #E3D8C7; box-shadow:inset 0 1px 0 var(--in-hi), 0 2px 0 var(--rim);}
+.sheet-thumb{background:var(--bg-2);}
+.link-btn{border-color:var(--line); background:#FFFCF7; box-shadow:inset 0 1px 0 var(--in-hi), 0 2px 0 var(--rim);}
+.link-btn:active{transform:translateY(2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 var(--rim);}
+
+/* ── 푸터 ── */
+.foot-note{color:var(--ink-3);}
+
+/* ── 다크 모드: 에스프레소 나이트 · 더스티 세이지 ── */
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#221D19; --bg-2:#2A241F;
+    --card:#2F2822; --card-2:#362E27;
+    --ink:#F6F0E7; --ink-2:#DCCFBF; --ink-3:#C6B6A2;
+    --line:#463B31; --line-2:#3A312A;
+    --sky:#B7A388; --sky-soft:#463B30; --sky-tint:#332B24; --sky-ink:#F3E9DB;
+    --peri:#C4B092;
+    --mint:#B9AD9B; --mint-soft:#40382F; --mint-tint:#2F2923; --mint-ink:#EFE6D9;
+    --lav:#B9A995; --lav-soft:#423930; --lav-tint:#312A24; --lav-ink:#F2E8DA;
+    --butter:#D9BE97; --butter-soft:#4A3B2C; --butter-tint:#342A21; --butter-ink:#FFE7C7;
+    --rose:#D4B896; --rose-soft:#4B3A2E; --rose-tint:#372B23; --rose-ink:#F7E3CB;
+    --plum:#C3A886; --plum-ink:#F6E3C9; --plum-soft:#4E3E2F; --plum-tint:#382D24;
+    --berry:#B5D3BE; --berry-ink:#C9E0D2;
+    --on-accent:#1F3327;
+    --accent-orn:#9FBCA8; --lace:#5F7A68;
+    --hover:rgba(185,215,195,.08);
+    --focus:#BFD8C6;
+    --shadow:0 10px 24px -14px rgba(0,0,0,.7);
+    --shadow-sm:0 4px 12px -8px rgba(0,0,0,.6);
+    --edge:#6A5A49;
+    --stitch:rgba(185,215,195,.30);
+    --cush-top:#3A322A; --cush-bot:#322B24;
+    --rim:#4A3E33; --rim-deep:#574A3D;
+    --in-hi:rgba(255,255,255,.07);
+    --in-lo:rgba(0,0,0,.30);
+    --cup-shadow:0 5px 10px -7px rgba(0,0,0,.60);
+  }
+  body{
+    background-color:#221D19;
+    background-image:linear-gradient(rgba(34,29,25,.90),rgba(34,29,25,.90)),url("tex_A2/bg_quilt.jpg");
+    background-size:auto,260px auto;
+  }
+  .masthead{
+    background-color:#2F2822 !important;
+    background-image:linear-gradient(180deg,#352D26 0%,#2A231E 100%) !important;
+    border-color:#463B31 !important;
+  }
+  .masthead h1{
+    color:#F3D9B4;
+    text-shadow:
+      2px 0 0 #241E1A, -2px 0 0 #241E1A, 0 2px 0 #241E1A, 0 -2px 0 #241E1A,
+      1.5px 1.5px 0 #241E1A, -1.5px 1.5px 0 #241E1A, 1.5px -1.5px 0 #241E1A, -1.5px -1.5px 0 #241E1A,
+      2.5px 2.5px 0 #4E5A50,
+      0 4px 8px rgba(0,0,0,.45);
+  }
+  .sale-banner{
+    background-color:#2F2822;
+    background-image:linear-gradient(180deg,#352D26 0%,#2F2620 100%);
+    border-color:#4E4034;
+  }
+  .panel{background:rgba(46,39,32,.95); border-color:#4A3E33; outline-color:rgba(210,185,150,.34);}
+  .card{background:linear-gradient(180deg,#372F27 0%,#322B24 100%); border-color:#453A30; box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 2px 0 #3F342A, 0 5px 9px -6px rgba(0,0,0,.5);}
+  .card-thumb{box-shadow:inset 0 -1px 0 #4A3E32;}
+  .store-chip{color:var(--ink);}
+  .search-box{background:linear-gradient(180deg,#352D26 0%,#2C251F 100%);}
+  .tabs{background:linear-gradient(180deg,#352D26 0%,#2C251F 100%);}
+  .tab[aria-selected="true"]{background:linear-gradient(180deg,#B8CFBF 0%,#9FBBA7 100%); color:#21352A; outline-color:rgba(20,45,30,.45); box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 2px 0 #789A82, 0 4px 8px -5px rgba(0,0,0,.5);}
+  .pill{background:linear-gradient(180deg,#3A322A 0%,#322B24 100%); border-color:#5A4B3C;}
+  .pill.active,.pill[aria-pressed="true"]{background:linear-gradient(180deg,#B0C9B8 0%,#96B3A0 100%); color:#21352A; border-color:#7E9E87; outline-color:rgba(20,45,30,.45);}
+  .subpill{background:linear-gradient(180deg,#3A322A 0%,#322B24 100%); border-color:#55483A;}
+  .subpill[aria-pressed="true"]{background:linear-gradient(180deg,#B8CFBF 0%,#9FBBA7 100%); color:#21352A; border-color:#87A78F;}
+  .sub-row{background:var(--sky-tint); border-color:#463B30;}
+  .folder-head{border-color:#6A5A49; outline-color:rgba(185,215,195,.30);}
+  .sheet-close,.link-btn{background:#2C251F; border-color:#6A5A49;}
+  .card-flag{background:rgba(46,39,32,.92); border-color:#5A4B3C; color:#F6E3C9;}
+  .folder-count{background:linear-gradient(180deg,#3A322A 0%,#332B24 100%); border-color:#6A5A49;}
+  .fold-all,.search-note{color:#D8C9B8;}
+  .club-link{color:#EADFD2;}
+  .sale-title,.sale-desc b{color:#C9E0D2;}
+  .sale-item{background:rgba(255,255,255,.04); border-color:#4E4034; outline-color:rgba(185,215,195,.30); box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 2px 0 #3B2F27;}
+  .sale-item-main{background:linear-gradient(135deg,#2F4437 0%,#283A2F 100%); border-color:#6E927A; box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 2px 0 #3A5344, 0 5px 10px -6px rgba(0,0,0,.5);}
+  .sale-code{background:linear-gradient(180deg,#2C3A31 0%,#26322B 100%); color:#D5E9DB; border-color:#6E927A; outline-color:rgba(181,211,190,.40);}
+  .sale-only{background:linear-gradient(180deg,#4F7661 0%,#3F614F 100%); border-color:#78A08A; color:#F8FCF9;}
+  .sale-go{background:linear-gradient(180deg,#4F7661 0%,#3F614F 100%);}
+  .masthead::before,.masthead::after,.sale-banner::before,.sale-banner::after,.panel::after{opacity:.86; filter:brightness(.64) saturate(.80);}
+  .masthead-bow,.sale-bow,.panel::before,.search-wrap::after{filter:brightness(.88) saturate(.92);}
+  .store-chip::after{filter:brightness(.90) saturate(.90);}
+  .card-thumb{background:linear-gradient(160deg,#3B3129,#392E26);}
+}
+</style>
 </head>
 <body>
-<div class="sparkle-layer" aria-hidden="true"><span class="sp x1">❄</span><span class="sp x2">◆</span><span class="sp x3">♡</span><span class="sp x4">❄</span><span class="sp x5">◇</span><span class="sp x6">♡</span><span class="sp x7">❄</span><span class="sp x8">◆</span><span class="sp x9">♡</span><span class="sp x10">❄</span><span class="sp x11">◇</span><span class="sp x12">♡</span><span class="sp x13">❄</span><span class="sp x14">◆</span></div>
 <div class="board">
   <header class="masthead">
+    <span class="masthead-bow" aria-hidden="true"></span>
     <div class="avatar"><img src="char-daily.gif" alt="ribbonette"></div>
     <div class="masthead-text">
       <h1>ribbonette shop</h1>
       <p class="sub">♡ 언어·주제별 디지털 문구 · 레시피북 · 색칠공부 ✿</p>
+    </div>
       <div class="store-row">
         <a class="store-chip" href="https://kindaless.gumroad.com">🛍️ Gumroad</a>
         <a class="store-chip" href="https://webudding.com/store/brand/2545379/">🎀 Webudding</a>
@@ -909,14 +1406,13 @@ body.sheet-open .sheet-backdrop{display:block;}
         <a class="store-chip" href="https://www.amazon.com/author/ribbonette">📚 Amazon</a>
         <a class="store-chip" href="https://search.kyobobook.co.kr/search?keyword=ribbonette">📖 교보 POD · 곧 오픈</a>
       </div>
-    </div>
   </header>
 
 
   <!-- 🎄 1월 신년 세일 배너 (2027-01-01 ~ 01-31 · Gumroad Only) — 2/1 원복 시 이 블록과 ?offer_code= 만 제거 -->
   <section class="sale-banner" id="jan-sale" aria-labelledby="saleTitle">
     <div class="sale-head">
-      <h2 class="sale-title" id="saleTitle">🎄 1월 신년 세일</h2>
+      <h2 class="sale-title" id="saleTitle"><span class="sale-star" aria-hidden="true"></span>1월 신년 세일</h2>
       <span class="sale-only">Gumroad Only</span>
       <span class="sale-date">2027.01.01 – 01.31</span>
     </div>
@@ -941,6 +1437,7 @@ body.sheet-open .sheet-backdrop{display:block;}
       </li>
     </ul>
     <p class="sale-note">♡ 검로드 체크아웃에서 할인코드를 입력해 주세요 · RIBBON50은 전 제품 공용이라 대표 상품 링크로 연결돼요 · 아래 상품 카드의 Gumroad 버튼에는 해당 코드가 자동 적용돼요!</p>
+      <span class="sale-bow" aria-hidden="true"></span>
   </section>
 
   <div class="search-wrap">
@@ -1004,7 +1501,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Free Cozy Sampler 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/free-cozy-sampler.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">무료</span><span class="stag">🎨 언어무관</span><span class="stag">🎁 무료</span></div>
+    <div class="sheet-tags"><span class="price-tag">무료</span><span class="stag">🎁 무료</span></div>
     <h3 class="sheet-title">Free Cozy Sampler</h3>
     <p class="sheet-sub">인쇄·아이패드 색칠공부 3권 무료 체험팩</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/free-cozy-sampler">Gumroad 무료받기 ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/23946277">Postype 무료 ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36183/">Webudding 무료 ↗</a></div>
@@ -1018,7 +1515,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Free Procreate Starter 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/free-procreate-starter.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">무료</span><span class="stag">🎨 언어무관</span><span class="stag">🎁 무료</span></div>
+    <div class="sheet-tags"><span class="price-tag">무료</span><span class="stag">🎁 무료</span></div>
     <h3 class="sheet-title">Free Procreate Starter</h3>
     <p class="sheet-sub">진주 10색 팔레트 · 스탬프 2종 · 코튼 종이</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/free-procreate-starter">Gumroad 무료받기 ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/23947308">Postype 무료 ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36235/">Webudding 무료 ↗</a></div>
@@ -1032,7 +1529,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Rose Lace 포토프레임 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/rose-lace-photoframe.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">무료</span><span class="stag">🎨 언어무관</span><span class="stag">🎁 무료</span><span class="stag">26 PNG</span></div>
+    <div class="sheet-tags"><span class="price-tag">무료</span><span class="stag">🎁 무료</span><span class="stag">26 PNG</span></div>
     <h3 class="sheet-title">Rose Lace 포토프레임</h3>
     <p class="sheet-sub">투명 PNG 26종 · 프레임 12 · 아우라 8 · 오버레이 6 (무료 배포)</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/rose-lace-photoframe">Gumroad 무료받기 ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24004162">Postype 무료 ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36431/">Webudding 무료 ↗</a></div>
@@ -1563,10 +2060,10 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-links"><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24024790">Postype 5,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36731/">Webudding 5,000원 ↗</a></div>
   </div>
 </article>
-<article class="card" data-lang="KO" data-cat="medical" data-sub="lang study" data-ch="postype webudding" data-search="보리랑 독일어 2권 · 보리의 작은 유럽 공방 B1 1,566개 · B2 2,434개 — 총 4,000 표제어 · 하루 최대 12단어 · TAG 001–347 · Rückblick 복습 노트 · 710쪽 A5 전면 컬러 PDF 보리랑 독일어 2권 · 보리의 작은 유럽 공방 B1 1,566개 · B2 2,434개 — 총 4,000 표제어 · 하루 최대 12단어 · TAG 001–347 · Rückblick 복습 노트 · 710쪽 A5 전면 컬러 PDF 📚 단어집 한국어 710p 보리랑 독일어 2권 보리의 작은 유럽 공방 bori deutsch vol2 4,000단어 b1 b2 710p A5 한국어판 PDF 독일어단어집 괴테">
+<article class="card" data-lang="KO" data-cat="medical" data-sub="lang study" data-ch="postype" data-search="보리랑 독일어 2권 · 보리의 작은 유럽 공방 B1 1,566개 · B2 2,434개 — 총 4,000 표제어 · 하루 최대 12단어 · TAG 001–347 · Rückblick 복습 노트 · 710쪽 A5 전면 컬러 PDF 보리랑 독일어 2권 · 보리의 작은 유럽 공방 B1 1,566개 · B2 2,434개 — 총 4,000 표제어 · 하루 최대 12단어 · TAG 001–347 · Rückblick 복습 노트 · 710쪽 A5 전면 컬러 PDF 📚 단어집 한국어 710p 보리랑 독일어 2권 보리의 작은 유럽 공방 bori deutsch vol2 4,000단어 b1 b2 710p A5 한국어판 PDF 독일어단어집 괴테">
   <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
     <span class="card-thumb"><img src="thumbs/bori-deutsch-vol2.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">710p</span></span>
-    <span class="card-info"><span class="card-title">보리랑 독일어 2권 · 보리의 작은 유럽 공방</span><span class="card-row"><span class="price-tag">5,000원</span><span class="ch ch-postype">Postype</span><span class="ch ch-webudding">Webudding</span></span></span>
+    <span class="card-info"><span class="card-title">보리랑 독일어 2권 · 보리의 작은 유럽 공방</span><span class="card-row"><span class="price-tag">5,000원</span><span class="ch ch-postype">Postype</span></span></span>
   </button>
   <div class="card-detail" role="dialog" aria-label="보리랑 독일어 2권 · 보리의 작은 유럽 공방 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
@@ -1574,13 +2071,13 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">5,000원</span><span class="stag">🇰🇷 한국어</span><span class="stag">📚 단어집</span><span class="stag">710p</span></div>
     <h3 class="sheet-title">보리랑 독일어 2권 · 보리의 작은 유럽 공방</h3>
     <p class="sheet-sub">B1 1,566개 · B2 2,434개 — 총 4,000 표제어 · 하루 최대 12단어 · 710쪽 A5 한국어판 PDF</p>
-    <div class="sheet-links"><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24076488">Postype 5,000P ↗</a><!-- <a class="link-btn webudding" href="https://webudding.com/store/product/detail/37880/">Webudding 5,000원 ↗</a> --></div>
+    <div class="sheet-links"><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24076488">Postype 5,000P ↗</a></div>
   </div>
 </article>
-<article class="card" data-lang="KO" data-cat="medical" data-sub="lang study" data-ch="postype webudding" data-search="보리랑 독일어 3권 · 보리와 작은 유럽 살롱 C1 2,000개 · C2 2,000개 — 총 4,000 표제어 · 하루 최대 12단어 · TAG 001–346 · Rückblick 복습 노트 · 744쪽 A5 전면 컬러 PDF 보리랑 독일어 3권 · 보리와 작은 유럽 살롱 C1 2,000개 · C2 2,000개 — 총 4,000 표제어 · 하루 최대 12단어 · TAG 001–346 · Rückblick 복습 노트 · 744쪽 A5 전면 컬러 PDF 📚 단어집 한국어 744p 보리랑 독일어 3권 보리와 작은 유럽 살롱 bori deutsch vol3 4,000단어 c1 c2 744p A5 한국어판 PDF 독일어단어집 괴테">
+<article class="card" data-lang="KO" data-cat="medical" data-sub="lang study" data-ch="postype" data-search="보리랑 독일어 3권 · 보리와 작은 유럽 살롱 C1 2,000개 · C2 2,000개 — 총 4,000 표제어 · 하루 최대 12단어 · TAG 001–346 · Rückblick 복습 노트 · 744쪽 A5 전면 컬러 PDF 보리랑 독일어 3권 · 보리와 작은 유럽 살롱 C1 2,000개 · C2 2,000개 — 총 4,000 표제어 · 하루 최대 12단어 · TAG 001–346 · Rückblick 복습 노트 · 744쪽 A5 전면 컬러 PDF 📚 단어집 한국어 744p 보리랑 독일어 3권 보리와 작은 유럽 살롱 bori deutsch vol3 4,000단어 c1 c2 744p A5 한국어판 PDF 독일어단어집 괴테">
   <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
     <span class="card-thumb"><img src="thumbs/bori-deutsch-vol3.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">744p</span></span>
-    <span class="card-info"><span class="card-title">보리랑 독일어 3권 · 보리와 작은 유럽 살롱</span><span class="card-row"><span class="price-tag">5,000원</span><span class="ch ch-postype">Postype</span><span class="ch ch-webudding">Webudding</span></span></span>
+    <span class="card-info"><span class="card-title">보리랑 독일어 3권 · 보리와 작은 유럽 살롱</span><span class="card-row"><span class="price-tag">5,000원</span><span class="ch ch-postype">Postype</span></span></span>
   </button>
   <div class="card-detail" role="dialog" aria-label="보리랑 독일어 3권 · 보리와 작은 유럽 살롱 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
@@ -1588,13 +2085,13 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">5,000원</span><span class="stag">🇰🇷 한국어</span><span class="stag">📚 단어집</span><span class="stag">744p</span></div>
     <h3 class="sheet-title">보리랑 독일어 3권 · 보리와 작은 유럽 살롱</h3>
     <p class="sheet-sub">C1 2,000개 · C2 2,000개 — 총 4,000 표제어 · 하루 최대 12단어 · 744쪽 A5 한국어판 PDF</p>
-    <div class="sheet-links"><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24076721">Postype 5,000P ↗</a><!-- <a class="link-btn webudding" href="https://webudding.com/store/product/detail/37881/">Webudding 5,000원 ↗</a> --></div>
+    <div class="sheet-links"><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24076721">Postype 5,000P ↗</a></div>
   </div>
 </article>
-<article class="card" data-lang="KO" data-cat="medical" data-sub="lang study" data-ch="postype webudding" data-search="보리랑 영어단어집 1권 · 보리의 첫 출근 하루 12단어 · 250일 · 3,000단어 — 284쪽 A5 한국어판 PDF 📚 단어집 한국어 284p 보리랑 영어단어집 1권 보리의 첫 출근 bori english vocabulary vol1 3,000단어 250일 284p A5 한국어판 PDF 사원수첩 출근 영어단어집 토익단어 영단어">
+<article class="card" data-lang="KO" data-cat="medical" data-sub="lang study" data-ch="postype" data-search="보리랑 영어단어집 1권 · 보리의 첫 출근 하루 12단어 · 250일 · 3,000단어 — 284쪽 A5 한국어판 PDF 📚 단어집 한국어 284p 보리랑 영어단어집 1권 보리의 첫 출근 bori english vocabulary vol1 3,000단어 250일 284p A5 한국어판 PDF 사원수첩 출근 영어단어집 토익단어 영단어">
   <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
     <span class="card-thumb"><img src="thumbs/bori-english-vol1.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">284p</span></span>
-    <span class="card-info"><span class="card-title">보리랑 영어단어집 1권 · 보리의 첫 출근</span><span class="card-row"><span class="price-tag">6,000원</span><span class="ch ch-postype">Postype</span><span class="ch ch-webudding">Webudding</span></span></span>
+    <span class="card-info"><span class="card-title">보리랑 영어단어집 1권 · 보리의 첫 출근</span><span class="card-row"><span class="price-tag">6,000원</span><span class="ch ch-postype">Postype</span></span></span>
   </button>
   <div class="card-detail" role="dialog" aria-label="보리랑 영어단어집 1권 · 보리의 첫 출근 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
@@ -1602,13 +2099,13 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">6,000원</span><span class="stag">🇰🇷 한국어</span><span class="stag">📚 단어집</span><span class="stag">284p</span></div>
     <h3 class="sheet-title">보리랑 영어단어집 1권 · 보리의 첫 출근</h3>
     <p class="sheet-sub">하루 12단어 · 250일 · 3,000단어 — 284쪽 A5 한국어판 PDF</p>
-    <div class="sheet-links"><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24072696">Postype 6,000P ↗</a><!-- <a class="link-btn webudding" href="https://webudding.com/store/product/detail/37852/">Webudding 6,000원 ↗</a> --></div>
+    <div class="sheet-links"><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24072696">Postype 6,000P ↗</a></div>
   </div>
 </article>
-<article class="card" data-lang="KO" data-cat="medical" data-sub="lang study" data-ch="postype webudding" data-search="보리랑 영어단어집 2권 · 보리의 해외 출장 하루 12단어 · 292일 · 3,500단어 — 331쪽 A5 한국어판 PDF 📚 단어집 한국어 331p 보리랑 영어단어집 2권 보리의 해외 출장 bori english vocabulary vol2 3,500단어 292일 331p A5 한국어판 PDF 출국 공항 항공 영어단어집 토익단어 영단어">
+<article class="card" data-lang="KO" data-cat="medical" data-sub="lang study" data-ch="postype" data-search="보리랑 영어단어집 2권 · 보리의 해외 출장 하루 12단어 · 292일 · 3,500단어 — 331쪽 A5 한국어판 PDF 📚 단어집 한국어 331p 보리랑 영어단어집 2권 보리의 해외 출장 bori english vocabulary vol2 3,500단어 292일 331p A5 한국어판 PDF 출국 공항 항공 영어단어집 토익단어 영단어">
   <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
     <span class="card-thumb"><img src="thumbs/bori-english-vol2.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">331p</span></span>
-    <span class="card-info"><span class="card-title">보리랑 영어단어집 2권 · 보리의 해외 출장</span><span class="card-row"><span class="price-tag">6,000원</span><span class="ch ch-postype">Postype</span><span class="ch ch-webudding">Webudding</span></span></span>
+    <span class="card-info"><span class="card-title">보리랑 영어단어집 2권 · 보리의 해외 출장</span><span class="card-row"><span class="price-tag">6,000원</span><span class="ch ch-postype">Postype</span></span></span>
   </button>
   <div class="card-detail" role="dialog" aria-label="보리랑 영어단어집 2권 · 보리의 해외 출장 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
@@ -1616,13 +2113,13 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">6,000원</span><span class="stag">🇰🇷 한국어</span><span class="stag">📚 단어집</span><span class="stag">331p</span></div>
     <h3 class="sheet-title">보리랑 영어단어집 2권 · 보리의 해외 출장</h3>
     <p class="sheet-sub">하루 12단어 · 292일 · 3,500단어 — 331쪽 A5 한국어판 PDF</p>
-    <div class="sheet-links"><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24072935">Postype 6,000P ↗</a><!-- <a class="link-btn webudding" href="https://webudding.com/store/product/detail/37853/">Webudding 6,000원 ↗</a> --></div>
+    <div class="sheet-links"><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24072935">Postype 6,000P ↗</a></div>
   </div>
 </article>
-<article class="card" data-lang="KO" data-cat="medical" data-sub="lang study" data-ch="postype webudding" data-search="보리랑 영어단어집 3권 · 보리의 작은 편집실 하루 12단어 · 292일 · 3,500단어 — 329쪽 A5 한국어판 PDF 📚 단어집 한국어 329p 보리랑 영어단어집 3권 보리의 작은 편집실 bori english vocabulary vol3 3,500단어 292일 329p A5 한국어판 PDF 출판 편집 교정 영어단어집 토익단어 영단어">
+<article class="card" data-lang="KO" data-cat="medical" data-sub="lang study" data-ch="postype" data-search="보리랑 영어단어집 3권 · 보리의 작은 편집실 하루 12단어 · 292일 · 3,500단어 — 329쪽 A5 한국어판 PDF 📚 단어집 한국어 329p 보리랑 영어단어집 3권 보리의 작은 편집실 bori english vocabulary vol3 3,500단어 292일 329p A5 한국어판 PDF 출판 편집 교정 영어단어집 토익단어 영단어">
   <button class="card-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
     <span class="card-thumb"><img src="thumbs/bori-english-vol3.webp" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="card-flag">329p</span></span>
-    <span class="card-info"><span class="card-title">보리랑 영어단어집 3권 · 보리의 작은 편집실</span><span class="card-row"><span class="price-tag">6,000원</span><span class="ch ch-postype">Postype</span><span class="ch ch-webudding">Webudding</span></span></span>
+    <span class="card-info"><span class="card-title">보리랑 영어단어집 3권 · 보리의 작은 편집실</span><span class="card-row"><span class="price-tag">6,000원</span><span class="ch ch-postype">Postype</span></span></span>
   </button>
   <div class="card-detail" role="dialog" aria-label="보리랑 영어단어집 3권 · 보리의 작은 편집실 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
@@ -1630,7 +2127,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     <div class="sheet-tags"><span class="price-tag">6,000원</span><span class="stag">🇰🇷 한국어</span><span class="stag">📚 단어집</span><span class="stag">329p</span></div>
     <h3 class="sheet-title">보리랑 영어단어집 3권 · 보리의 작은 편집실</h3>
     <p class="sheet-sub">하루 12단어 · 292일 · 3,500단어 — 329쪽 A5 한국어판 PDF</p>
-    <div class="sheet-links"><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24073063">Postype 6,000P ↗</a><!-- <a class="link-btn webudding" href="https://webudding.com/store/product/detail/37854/">Webudding 6,000원 ↗</a> --></div>
+    <div class="sheet-links"><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24073063">Postype 6,000P ↗</a></div>
   </div>
 </article>
 <article class="card" data-lang="JP" data-cat="medical" data-sub="med" data-ch="gumroad amazon" data-search="看護 医学用語＆実習略語 単語帳 디지털 pdf ($4.49) · 아마존 종이책 ($18.99) · kindle ebook ($4.49) 869語＋切り取りポケットカード47枚 (134p) 看護 医学用語＆略語 単語帳 869語＋切り取りポケットカード47枚 (134p) 🏥 의학·간호 日本語 134p">
@@ -1651,7 +2148,7 @@ body.sheet-open .sheet-backdrop{display:block;}
     </section>
     <section class="cat-group collapsed" data-cat="coloring">
       <button class="sec-head folder-head sec-butter" type="button" aria-expanded="false" aria-controls="panel-coloring">
-        <span class="folder-ico" aria-hidden="true">🎨</span><span class="folder-name">색칠공부 · 드로잉 ❀</span><span class="sec-lace" aria-hidden="true"></span><span class="folder-count">8개</span><span class="folder-arrow" aria-hidden="true">▶</span>
+        <span class="folder-ico" aria-hidden="true">🎨</span><span class="folder-name">색칠공부 · 드로잉 ❀</span><span class="sec-lace" aria-hidden="true"></span><span class="folder-count">9개</span><span class="folder-arrow" aria-hidden="true">▶</span>
       </button>
       <div class="panel" id="panel-coloring"><div class="grid">
 <article class="card" data-lang="ALL" data-cat="coloring" data-sub="softlace kdp" data-ch="gumroad postype amazon webudding" data-search="soft lace, zero energy — coloring vol.1 디지털 pdf ($2.99) · 아마존 종이책 ($9.99) soft lace 색칠공부 vol.1 디지털 pdf ($2.99) · 아마존 종이책 ($9.99) 🎨 색칠공부·오라클 언어무관 soft lace coloring book vol.1">
@@ -1662,7 +2159,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Soft Lace 색칠공부 Vol.1 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/soft-lace-zero-energy.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$2.99 / $9.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span></div>
+    <div class="sheet-tags"><span class="price-tag">$2.99 / $9.99</span><span class="stag">🎨 색칠공부·오라클</span></div>
     <h3 class="sheet-title">Soft Lace 색칠공부 Vol.1</h3>
     <p class="sheet-sub">디지털 PDF ($2.99) · 아마존 종이책 ($9.99)</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-zero-energy?offer_code=RIBBBON555">Gumroad PDF ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24002771">Postype 3,000P ↗</a><a class="link-btn amazon" href="https://www.amazon.com/dp/B0HWXKMV66">Amazon 종이책 ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36178/">Webudding 3,000원 ↗</a></div>
@@ -1676,7 +2173,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Soft Lace 색칠공부 Vol.2 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/midnight-snacks-soft-pajamas.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span></div>
+    <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎨 색칠공부·오라클</span></div>
     <h3 class="sheet-title">Soft Lace 색칠공부 Vol.2</h3>
     <p class="sheet-sub">포근한 야식 &amp; 파자마 무드 색칠공부</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/midnight-snacks-soft-pajamas?offer_code=RIBBBON555">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24002872">Postype 3,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36179/">Webudding 3,000원 ↗</a></div>
@@ -1690,7 +2187,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Romantic Daydream 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/romantic-daydream.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span></div>
+    <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎨 색칠공부·오라클</span></div>
     <h3 class="sheet-title">Romantic Daydream</h3>
     <p class="sheet-sub">코케트·레이스 감성 색칠공부</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/romantic-daydream?offer_code=RIBBBON555">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24002941">Postype 3,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36231/">Webudding 3,000원 ↗</a></div>
@@ -1704,7 +2201,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Late Night, Soft Lace 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/late-night-soft-lace.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span></div>
+    <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎨 색칠공부·오라클</span></div>
     <h3 class="sheet-title">Late Night, Soft Lace</h3>
     <p class="sheet-sub">밤 감성 레이스 &amp; 디저트 색칠공부</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/late-night-soft-lace?offer_code=RIBBBON555">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24003009">Postype 3,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36232/">Webudding 3,000원 ↗</a></div>
@@ -1718,7 +2215,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Soft Lace 액티비티북 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/soft-lace-activity-book.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$4.99 / $9.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span><span class="stag">95p</span></div>
+    <div class="sheet-tags"><span class="price-tag">$4.99 / $9.99</span><span class="stag">🎨 색칠공부·오라클</span><span class="stag">95p</span></div>
     <h3 class="sheet-title">Soft Lace 액티비티북</h3>
     <p class="sheet-sub">디지털 PDF ($4.99) · 아마존 종이책 ($9.99) — 색칠·미로·퍼즐이 담긴 95쪽 액티비티북</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-activity-book?offer_code=RIBBBON555">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24003091">Postype 5,000P ↗</a><a class="link-btn amazon" href="https://www.amazon.com/dp/B0HXYFLW3Q">Amazon 종이책 US ↗</a><a class="link-btn amazon" href="https://www.amazon.co.jp/dp/B0HXYFLW3Q">Amazon 종이책 JP ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36182/">Webudding 5,000원 ↗</a></div>
@@ -1732,7 +2229,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Soft Lace 엽서북 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/soft-lace-postcard-book.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span><span class="stag">30장</span></div>
+    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🎨 색칠공부·오라클</span><span class="stag">30장</span></div>
     <h3 class="sheet-title">Soft Lace 엽서북</h3>
     <p class="sheet-sub">오려서 보내는 30장 색칠 엽서북</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-postcard-book?offer_code=RIBBBON555">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24003171">Postype 3,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36184/">Webudding 3,000원 ↗</a></div>
@@ -1746,7 +2243,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Bori's Christmas Postcards 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/bori-christmas-postcards.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span><span class="stag">엽서 · 13p</span></div>
+    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🎨 색칠공부·오라클</span><span class="stag">엽서 · 13p</span></div>
     <h3 class="sheet-title">Bori's Christmas Postcards</h3>
     <p class="sheet-sub">12 Christmas postcard fronts + write-on back · 106×154 mm print PDF</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/bori-christmas-postcards">Gumroad ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36656/">Webudding 4,000원 ↗</a></div>
@@ -1760,7 +2257,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Soft Lace 빈티지 세트 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/soft-lace-vintage-complete-set.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$7.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎨 색칠공부·오라클</span></div>
+    <div class="sheet-tags"><span class="price-tag">$7.99</span><span class="stag">🎨 색칠공부·오라클</span></div>
     <h3 class="sheet-title">Soft Lace 빈티지 세트</h3>
     <p class="sheet-sub">인기 색칠공부·빈티지 컬렉션 묶음팩</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-lace-vintage-complete-set?offer_code=RIBBBON555">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24009009">Postype 9,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36348/">Webudding 9,000원 ↗</a></div>
@@ -1795,7 +2292,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Cozy House 집꾸미기 스티커 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/cozy-house-decor-kit.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$4.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎀 스티커·포토프레임</span><span class="stag">48종</span></div>
+    <div class="sheet-tags"><span class="price-tag">$4.99</span><span class="stag">🎀 스티커·포토프레임</span><span class="stag">48종</span></div>
     <h3 class="sheet-title">Cozy House 집꾸미기 스티커</h3>
     <p class="sheet-sub">하우스 꾸미기 스티커 &amp; 소품 48종</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/cozy-house-decor-kit">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24003676">Postype 4,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36239/">Webudding 4,000원 ↗</a></div>
@@ -1809,7 +2306,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Soft Rooms 하우스 스티커 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/soft-rooms-no-plans.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎀 스티커·포토프레임</span></div>
+    <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎀 스티커·포토프레임</span></div>
     <h3 class="sheet-title">Soft Rooms 하우스 스티커</h3>
     <p class="sheet-sub">코케트 하우스 PNG 스티커 30종 + 텍스처 8종</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/soft-rooms-no-plans">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24008609">Postype 2,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36266/">Webudding 2,000원 ↗</a></div>
@@ -1823,7 +2320,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Slow Bakery 베이커리 스티커 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/the-slow-bakery-lane.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$2.49</span><span class="stag">🎨 언어무관</span><span class="stag">🎀 스티커·포토프레임</span></div>
+    <div class="sheet-tags"><span class="price-tag">$2.49</span><span class="stag">🎀 스티커·포토프레임</span></div>
     <h3 class="sheet-title">Slow Bakery 베이커리 스티커</h3>
     <p class="sheet-sub">베이커리 일러스트 투명 PNG 스티커</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/the-slow-bakery-lane">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24008835">Postype 2,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36267/">Webudding 2,000원 ↗</a></div>
@@ -1837,7 +2334,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Y2K Angel Bunny 스티커 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/y2k-angel-bunny-stickers.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$1.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎀 스티커·포토프레임</span><span class="stag">20종</span></div>
+    <div class="sheet-tags"><span class="price-tag">$1.99</span><span class="stag">🎀 스티커·포토프레임</span><span class="stag">20종</span></div>
     <h3 class="sheet-title">Y2K Angel Bunny 스티커</h3>
     <p class="sheet-sub">천사 토끼 Y2K PNG 스티커 20종</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/y2k-angel-bunny-stickers">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24003806">Postype 1,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36234/">Webudding 1,000원 ↗</a></div>
@@ -1851,7 +2348,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Balletcore 레터 세트 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/balletcore-letter-set.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎀 스티커·포토프레임</span></div>
+    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🎀 스티커·포토프레임</span></div>
     <h3 class="sheet-title">Balletcore 레터 세트</h3>
     <p class="sheet-sub">인쇄·굿노트 겸용 편지지 8 · 봉투 4 · 씰 16</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/balletcore-letter-set">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24003730">Postype 3,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36238/">Webudding 3,000원 ↗</a></div>
@@ -1865,7 +2362,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Bori Character Sticker Pack 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/bori-character-sticker-pack.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎀 스티커·포토프레임</span><span class="stag">100종</span></div>
+    <div class="sheet-tags"><span class="price-tag">$2.99</span><span class="stag">🎀 스티커·포토프레임</span><span class="stag">100종</span></div>
     <h3 class="sheet-title">Bori Character Sticker Pack</h3>
     <p class="sheet-sub">100 transparent PNG character stickers · RGBA</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/bori-character-sticker-pack">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24062191">Postype 3,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36641/">Webudding 3,000원 ↗</a></div>
@@ -1879,7 +2376,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Bori Monthly Outfits Sticker Pack 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/bori-monthly-outfits-sticker-pack.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$1.99</span><span class="stag">🎨 언어무관</span><span class="stag">🎀 스티커·포토프레임</span><span class="stag">12종</span></div>
+    <div class="sheet-tags"><span class="price-tag">$1.99</span><span class="stag">🎀 스티커·포토프레임</span><span class="stag">12종</span></div>
     <h3 class="sheet-title">Bori Monthly Outfits Sticker Pack</h3>
     <p class="sheet-sub">12 monthly outfit stickers · transparent PNG · January–December</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/bori-monthly-outfits-sticker-pack">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24062356">Postype 2,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36642/">Webudding 2,000원 ↗</a></div>
@@ -1893,7 +2390,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="미니 디저트 스티커 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/mini-dessert-stickers.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">1,000원</span><span class="stag">🎨 언어무관</span><span class="stag">🎀 스티커·포토프레임</span><span class="stag">15종</span></div>
+    <div class="sheet-tags"><span class="price-tag">1,000원</span><span class="stag">🎀 스티커·포토프레임</span><span class="stag">15종</span></div>
     <h3 class="sheet-title">미니 디저트 스티커</h3>
     <p class="sheet-sub">투명 PNG 15종 + 잘라쓰는 스티커 시트 1장</p>
     <div class="sheet-links"><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24062496">Postype 1,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36388/">Webudding 1,000원 ↗</a></div>
@@ -1914,7 +2411,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Pencil 배경화면 풀세트 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/pencil-wallpaper-complete.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$1.99</span><span class="stag">🎨 언어무관</span><span class="stag">📱 배경·브러시</span><span class="stag">62종</span></div>
+    <div class="sheet-tags"><span class="price-tag">$1.99</span><span class="stag">📱 배경·브러시</span><span class="stag">62종</span></div>
     <h3 class="sheet-title">Pencil 배경화면 풀세트</h3>
     <p class="sheet-sub">폰·태블릿·PC 배경화면 &amp; 위젯 62종 풀세트</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/pencil-wallpaper-complete">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24003964">Postype 2,500P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36430/">Webudding 2,500원 ↗</a></div>
@@ -1928,7 +2425,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Pencil 배경화면 스타터 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/pencil-wallpaper-starter.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$0.99</span><span class="stag">🎨 언어무관</span><span class="stag">📱 배경·브러시</span><span class="stag">16종</span></div>
+    <div class="sheet-tags"><span class="price-tag">$0.99</span><span class="stag">📱 배경·브러시</span><span class="stag">16종</span></div>
     <h3 class="sheet-title">Pencil 배경화면 스타터</h3>
     <p class="sheet-sub">폰 배경 6종 + 위젯 10종 스타터팩</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/pencil-wallpaper-starter">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24003872">Postype 1,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36426/">Webudding 1,000원 ↗</a></div>
@@ -1942,7 +2439,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="2027 일러스트 달력 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/2027-illustrated-calendar.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">🎨 언어무관</span><span class="stag">📱 배경·브러시</span></div>
+    <div class="sheet-tags"><span class="price-tag">$3.99</span><span class="stag">📱 배경·브러시</span></div>
     <h3 class="sheet-title">2027 일러스트 달력</h3>
     <p class="sheet-sub">12달 수채화 일러스트 달력 PDF</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/2027-illustrated-calendar">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24003240">Postype 3,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36230/">Webudding 3,000원 ↗</a></div>
@@ -1956,7 +2453,7 @@ body.sheet-open .sheet-backdrop{display:block;}
   <div class="card-detail" role="dialog" aria-label="Procreate 브러시 &amp; 팔레트 키트 상세">
     <button class="sheet-close" type="button" aria-label="닫기">×</button>
     <div class="sheet-thumb"><img src="thumbs/procreate-kit-50-stamps.webp" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
-    <div class="sheet-tags"><span class="price-tag">$4.99</span><span class="stag">🎨 언어무관</span><span class="stag">📱 배경·브러시</span><span class="stag">50종</span></div>
+    <div class="sheet-tags"><span class="price-tag">$4.99</span><span class="stag">📱 배경·브러시</span><span class="stag">50종</span></div>
     <h3 class="sheet-title">Procreate 브러시 &amp; 팔레트 키트</h3>
     <p class="sheet-sub">레이스·리본 스탬프 50종 &amp; 150컬러 팔레트</p>
     <div class="sheet-links"><a class="link-btn gumroad" href="https://kindaless.gumroad.com/l/procreate-kit-50-stamps">Gumroad ↗</a><a class="link-btn postype" href="https://www.postype.com/@ribbonette/post/24003395">Postype 5,000P ↗</a><a class="link-btn webudding" href="https://webudding.com/store/product/detail/36240/">Webudding 5,000원 ↗</a></div>
